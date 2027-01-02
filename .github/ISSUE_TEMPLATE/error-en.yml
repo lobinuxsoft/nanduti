@@ -1,0 +1,38 @@
+# error.yml in English. The app opens one or the other, by its own language, with `error`, `shader`
+# and `sistema` filled in (app/src-tauri/src/report.rs): keep the file name and those ids.
+name: Report a problem
+description: Something does not work, looks wrong or gives an error.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public: leave out passwords, keys and personal details, in the screenshots too.
+        If the shader is someone else's, its link is enough: there is no need to paste the code.
+  - type: textarea
+    id: pasos
+    attributes:
+      label: What happened?
+      description: Say what you were doing, what you expected and what you saw. A screenshot helps.
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: Error
+      description: The text the app shows, if it shows one.
+      render: text
+  - type: input
+    id: shader
+    attributes:
+      label: Shader
+      description: The Shadertoy link, if it happens with one shader in particular.
+      placeholder: https://www.shadertoy.com/view/…
+  - type: textarea
+    id: sistema
+    attributes:
+      label: System
+      description: The app fills this in. If you opened the form by hand, give the version of Ñandutí, your distro and the version of Plasma, or the version of Windows, and your graphics card.
+      render: text
+    validations:
+      required: true

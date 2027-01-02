@@ -1,0 +1,48 @@
+{
+ "passes": [
+  {
+   "kind": "image",
+   "nodes": [
+    {
+     "id": 1,
+     "type": "output",
+     "x": 280,
+     "y": -35
+    },
+    {
+     "fields": {
+      "code": "// Rayos que giran: cuántos, y de qué color.\nvec3 rayos(vec2 uv, float cantidad, vec3 color) {\n    vec2 p = uv - 0.5;\n    float angulo = atan(p.y, p.x);\n    float luz = 0.5 + 0.5 * sin(angulo * cantidad + iTime * 2.0);\n    return color * luz * exp(-length(p) * 2.5);\n}\n",
+      "title": "Rayos"
+     },
+     "id": 2,
+     "pins": {
+      "cantidad": [
+       12
+      ],
+      "color": [
+       1,
+       0.541,
+       0.388
+      ]
+     },
+     "type": "code",
+     "x": 0,
+     "y": -95
+    }
+   ],
+   "wires": [
+    {
+     "from": [
+      2,
+      "out"
+     ],
+     "to": [
+      1,
+      "color"
+     ]
+    }
+   ]
+  }
+ ],
+ "version": 1
+}

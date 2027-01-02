@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Los nodos del editor · Ñandutí</title>
+<meta name="claude:search" content="Referencia de los nodos del editor de shaders de Ñandutí: qué hace cada uno, con sus entradas, ajustes y salidas, y un ejemplo que se mueve. Tiene un buscador y se recorre por grupos: entrada, matemática, vectores, coordenadas, ruido, formas, color y código.">
+<meta name="description" content="Qué hace cada nodo del editor de Ñandutí, con sus entradas, sus ajustes, sus salidas y un ejemplo en vivo.">
+<meta name="tdm-reservation" content="1">
+<meta name="tdm-policy" content="https://lobinuxsoft.github.io/nanduti/license.txt">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="Los nodos del editor de Ñandutí">
+<meta property="og:description" content="Qué hace cada nodo, con un ejemplo en vivo de cada uno.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://lobinuxsoft.github.io/nanduti/img/tutorial/caleidoscopio.jpg">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body class="guide nodes">
+
+<header class="guide-top">
+  <nav class="top" aria-label="Páginas">
+    <a class="brand" href="index.html"><img src="img/icon.svg" alt="" width="36" height="36"><span>Ñandutí</span></a>
+    <div class="links">
+      <a href="tutorial.html">Tutorial</a>
+      <a href="nodos.html" aria-current="page">Nodos</a>
+      <a href="index.html#instalar">Instalar</a>
+    </div>
+  </nav>
+  <div class="opening narrow">
+    <h1>Los <!-- total -->92<!-- /total --> nodos</h1>
+    <p class="lead">Qué hace cada uno, con sus entradas, sus ajustes y un ejemplo que se dibuja en tu placa. Si recién arrancás, empezá por <a href="tutorial.html">el tutorial</a>.</p>
+  </div>
+</header>
+
+<div class="finder" role="search">
+  <label for="find">Buscar un nodo</label>
+  <input id="find" type="search" placeholder="onda, foto, girar…" autocomplete="off" spellcheck="false">
+  <nav aria-label="Grupos"><!-- grupos -->
+<a class="input" href="#g-input">Entrada</a>
+<a class="math" href="#g-math">Matemática</a>
+<a class="vector" href="#g-vector">Vectores</a>
+<a class="coordinates" href="#g-coordinates">Coordenadas</a>
+<a class="noise" href="#g-noise">Ruido</a>
+<a class="shape" href="#g-shape">Formas</a>
+<a class="color" href="#g-color">Color</a>
+<a class="flow" href="#g-flow">Lógica</a>
+<a class="groups" href="#g-groups">Grupos y estructuras</a>
+<a class="code" href="#g-code">Código</a>
+<a class="output" href="#g-output">Salida</a>
+<!-- /grupos --></nav>
+</div>
+
+<main>
+<div class="legend-line">
+  <p>El color del puntito dice cuántos números van por el cable. Cualquier salida entra en cualquier entrada, menos la de «para código».</p>
+  <ul class="pins row">
+    <li class="w1"><b>uno</b></li><li class="w2"><b>dos, un lugar</b></li><li class="w3"><b>tres, un color</b></li><li class="w4"><b>cuatro</b></li><li class="w0"><b>los que vengan</b></li><li class="picture"><b>una imagen, para código</b></li>
+  </ul>
+</div>
+<p class="none" role="status" hidden>No hay un nodo que se llame así. Probá con otra palabra.</p>
+<!-- nodos -->
+<section class="group input" id="g-input">
+<h2>Entrada</h2>
+<article class="kind input" id="uv" data-words="uv coordenada posicion pixel uv entrada">
+<figure class="live" data-live="nodos:uv"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo UV"></canvas></figure>
+<div class="what"><h3><a href="#uv">UV</a></h3>
+<p>El lugar de este píxel en la pantalla.</p><p class="caption">La coordenada pintada: u en el rojo, v en el verde.</p><p class="also">También lo encuentra: coordenada, posición, píxel.</p></div>
+<div class="parts"><h4>Ajustes</h4><ul class="pins plain"><li><b>modo</b> Sin deformar, De 0 a 1.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w2"><b>coordenada</b></li><li class="w1"><b>u</b></li><li class="w1"><b>v</b></li></ul></div>
+</article>
+<article class="kind input" id="pixel" data-words="pixel fragcoord coordenada posicion entero pixel entrada">
+<figure class="live" data-live="nodos:pixel"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Píxel"></canvas></figure>
+<div class="what"><h3><a href="#pixel">Píxel</a></h3>
+<p>El lugar de este píxel contado en píxeles, como el fragCoord de Shadertoy.</p><p class="caption">Se repite cada 16 píxeles, en cualquier pantalla.</p><p class="also">También lo encuentra: fragCoord, coordenada, posición, entero.</p></div>
+<div class="parts"><h4>Salidas</h4><ul class="pins row"><li class="w2"><b>coordenada</b></li><li class="w1"><b>u</b></li><li class="w1"><b>v</b></li></ul></div>
+</article>
+<article class="kind input" id="time" data-words="tiempo reloj animar segundos time entrada">
+<figure class="live" data-live="nodos:time" data-hover><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Tiempo"></canvas><button type="button">Animar</button></figure>
+<div class="what"><h3><a href="#time">Tiempo</a></h3>
+<p>Los segundos desde que empezó, y ondas hechas con ellos.</p><p class="caption">El seno del tiempo cambia el radio.</p><p class="also">También lo encuentra: reloj, animar, segundos.</p></div>
+<div class="parts"><h4>Salidas</h4><ul class="pins row"><li class="w1"><b>segundos</b></li><li class="w1"><b>seno</b></li><li class="w1"><b>coseno</b></li><li class="w1"><b>lento (÷10)</b></li></ul></div>
+</article>
+<article class="kind input" id="frame" data-words="cuadro delta paso fps itimedelta iframe frame entrada">
+<figure class="live" data-live="nodos:frame" data-hover><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Cuadro"></canvas><button type="button">Animar</button></figure>
+<div class="what"><h3><a href="#frame">Cuadro</a></h3>
+<p>Cuánto pasó desde el cuadro anterior: lo que se mueve de a pasos avanza según esto, y así va igual con cualquier cantidad de FPS.</p><p class="caption">El buffer guarda el lugar y le suma segundos que pasaron × 0.25: tarda cuatro segundos en cruzar en cualquier máquina.</p><p class="also">También lo encuentra: delta, paso, fps, iTimeDelta, iFrame.</p></div>
+<div class="parts"><h4>Salidas</h4><ul class="pins row"><li class="w1"><b>tiempo entre cuadros</b></li><li class="w1"><b>número de cuadro</b></li><li class="w1"><b>segundos del día</b></li><li class="w1"><b>día del mes</b></li></ul></div>
+</article>
+<article class="kind input" id="resolution" data-words="resolucion tamano ancho alto proporcion resolution entrada">
+<figure class="live" data-live="nodos:resolution"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Resolución"></canvas></figure>
+<div class="what"><h3><a href="#resolution">Resolución</a></h3>
+<p>El tamaño de la pantalla, en píxeles.</p><p class="caption">Con ancho ÷ alto, las casillas quedan cuadradas en cualquier pantalla.</p><p class="also">También lo encuentra: tamaño, ancho, alto, proporción.</p></div>
+<div class="parts"><h4>Salidas</h4><ul class="pins row"><li class="w2"><b>tamaño</b></li><li class="w1"><b>ancho</b></li><li class="w1"><b>alto</b></li><li class="w1"><b>ancho ÷ alto</b></li></ul></div>
+</article>
+<article class="kind input" id="mouse" data-words="mouse puntero cursor clic mouse entrada">
+<figure class="live" data-live="nodos:mouse" data-hover data-hands><canvas width="384" height="216" tabindex="0" role="img" aria-label="Ejemplo del nodo Mouse"></canvas><button type="button">Animar</button></figure>
+<div class="what"><h3><a href="#mouse">Mouse</a></h3>
+<p>Dónde está el mouse. Se mueve mientras lo apretás, en la vista previa y de fondo; hasta el primer clic queda en el centro.</p><p class="caption">Arrastrá sobre la imagen.</p><p class="also">También lo encuentra: puntero, cursor, clic.</p></div>
+<div class="parts"><h4>Salidas</h4><ul class="pins row"><li class="w2"><b>posición</b></li><li class="w1"><b>x</b></li><li class="w1"><b>y</b></li><li class="w1"><b>apretado</b></li></ul></div>
+</article>
+<article class="kind input" id="number" data-words="numero constante valor float number entrada">
+<figure class="live" data-live="nodos:number"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Número"></canvas></figure>
+<div class="what"><h3><a href="#number">Número</a></h3>
+<p>Un número fijo.</p><p class="caption">Un mismo 0.3 puede ir a muchos nodos.</p><p class="also">También lo encuentra: constante, valor, float.</p></div>
+<div class="parts"><h4>Ajustes</h4><ul class="pins plain"><li><b>valor</b> <span class="start">1</span></li></ul><h4>Salidas</h4><ul class="pins row"><li class="w1"><b>valor</b></li></ul></div>
+</article>
+<article class="kind input" id="color" data-words="color constante rgb color entrada">
+<figure class="live" data-live="nodos:color"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Color"></canvas></figure>
+<div class="what"><h3><a href="#color">Color</a></h3>
+<p>Un color fijo.</p><p class="also">También lo encuentra: constante, rgb.</p></div>
+<div class="parts"><h4>Ajustes</h4><ul class="pins plain"><li><b>color</b> <span class="start"><i class="swatch" style="background:#ffd27a"></i>#ffd27a</span></li></ul><h4>Salidas</h4><ul class="pins row"><li class="w3"><b>color</b></li><li class="w1"><b>rojo</b></li><li class="w1"><b>verde</b></li><li class="w1"><b>azul</b></li></ul></div>
+</article>
+<article class="kind input" id="texture" data-words="textura imagen foto picture texture entrada">
+<figure class="live" data-live="nodos:texture"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Textura"></canvas></figure>
+<div class="what"><h3><a href="#texture">Textura</a></h3>
+<p>Una imagen tuya. Sin coordenada, cubre la pantalla sin estirarse.</p><p class="also">También lo encuentra: imagen, foto, picture.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w2"><b>coordenada</b> Qué parte de la imagen se lee, de 0 a 1. Sin cable: cubre la pantalla entera.</li></ul><h4>Ajustes</h4><ul class="pins plain"><li><b>imagen</b> un PNG o un JPEG de tu disco.</li><li><b>bordes</b> Repetir, Estirar.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w3"><b>color</b></li><li class="w1"><b>rojo</b></li><li class="w1"><b>verde</b></li><li class="w1"><b>azul</b></li><li class="w1"><b>alfa</b></li><li class="picture"><b>imagen entera</b></li></ul></div>
+</article>
+<article class="kind input" id="buffer" data-words="buffer memoria cuadro anterior pasada realimentacion estela feedback canal buffer entrada">
+<figure class="live" data-live="nodos:buffer" data-hover><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Buffer"></canvas><button type="button">Animar</button></figure>
+<div class="what"><h3><a href="#buffer">Buffer</a></h3>
+<p>Lo que dibujó un buffer. Leído desde él mismo, es lo que tenía en el cuadro anterior: así el shader se acuerda.</p><p class="caption">El buffer se lee a sí mismo un poco más oscuro: queda una estela.</p><p class="also">También lo encuentra: memoria, cuadro, anterior, pasada, realimentación, estela, feedback, canal.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w2"><b>coordenada</b> Qué parte del buffer se lee, de 0 a 1. Sin cable: el lugar de este mismo píxel.</li></ul><h4>Ajustes</h4><ul class="pins plain"><li><b>cuál</b> Buffer A, Buffer B, Buffer C, Buffer D.</li><li><b>filtro</b> Lineal, Más cercano, Mipmap.</li><li><b>bordes</b> Estirar, Repetir.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w4"><b>color</b></li><li class="w1"><b>rojo</b></li><li class="w1"><b>verde</b></li><li class="w1"><b>azul</b></li><li class="w1"><b>alfa</b></li><li class="picture"><b>imagen entera</b></li></ul></div>
+</article>
+<article class="kind input" id="keyboard" data-words="teclado tecla flechas espacio jugar juego keyboard keyboard entrada">
+<figure class="live" data-live="nodos:keyboard" data-hover data-hands><canvas width="384" height="216" tabindex="0" role="img" aria-label="Ejemplo del nodo Teclado"></canvas><button type="button">Animar</button></figure>
+<div class="what"><h3><a href="#keyboard">Teclado</a></h3>
+<p>Una tecla. En la vista previa anda después de hacerle clic; de fondo, después de un doble clic en el escritorio y hasta Esc.</p><p class="caption">Hacé clic en la imagen y apretá Espacio.</p><p class="also">También lo encuentra: tecla, flechas, espacio, jugar, juego, keyboard.</p></div>
+<div class="parts"><h4>Ajustes</h4><ul class="pins plain"><li><b>tecla</b> Espacio, las flechas, Enter, Mayús, las letras y los números.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w1"><b>apretada</b></li><li class="w1"><b>recién apretada</b></li><li class="w1"><b>alternada</b></li><li class="picture"><b>imagen entera</b></li></ul></div>
+</article>
+<article class="kind input" id="readPixel" data-words="leer pixel texelfetch buffer memoria dato celda readpixel entrada">
+<figure class="live" data-live="nodos:readPixel" data-hover><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Leer píxel"></canvas><button type="button">Animar</button></figure>
+<div class="what"><h3><a href="#readPixel">Leer píxel</a></h3>
+<p>Lo que hay en un píxel de una imagen, tal cual: así se lee lo que un buffer guardó.</p><p class="caption">Cada 14 píxeles lee uno solo: queda un mosaico.</p><p class="also">También lo encuentra: texelFetch, buffer, memoria, dato, celda.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="picture"><b>imagen</b> La «imagen entera» de un buffer, una textura o el teclado.</li><li class="w2"><b>píxel</b> Cuál, contado en píxeles desde abajo a la izquierda. Sin cable: este mismo.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w4"><b>color</b></li><li class="w1"><b>rojo</b></li><li class="w1"><b>verde</b></li><li class="w1"><b>azul</b></li><li class="w1"><b>alfa</b></li></ul></div>
+</article>
+<article class="kind input" id="readPicture" data-words="leer imagen textura sampler texture desenfocar borrosa nivel mipmap readpicture entrada">
+<figure class="live" data-live="nodos:readPicture"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Leer imagen"></canvas></figure>
+<div class="what"><h3><a href="#readPicture">Leer imagen</a></h3>
+<p>Lee una imagen en cualquier lugar, y con el detalle que elijas.</p><p class="caption">Cuánto más a la derecha, más difusa.</p><p class="also">También lo encuentra: textura, sampler, texture, desenfocar, borrosa, nivel, mipmap.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="picture"><b>imagen</b> La «imagen entera» de un buffer, una textura o el teclado.</li><li class="w2"><b>coordenada</b> Qué parte se lee, de 0 a 1. Sin cable: el lugar de este píxel.</li></ul><h4>Ajustes</h4><ul class="pins plain"><li><b>detalle</b> Automático, Por nivel, Por derivadas.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w4"><b>color</b></li><li class="w1"><b>rojo</b></li><li class="w1"><b>verde</b></li><li class="w1"><b>azul</b></li><li class="w1"><b>alfa</b></li></ul></div>
+</article>
+<article class="kind input" id="pictureSize" data-words="tamano de imagen ancho alto proporcion texturesize resolucion picturesize entrada">
+<figure class="live" data-live="nodos:pictureSize"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Tamaño de imagen"></canvas></figure>
+<div class="what"><h3><a href="#pictureSize">Tamaño de imagen</a></h3>
+<p>Cuánto mide una imagen, en píxeles.</p><p class="caption">Píxel ÷ tamaño: la imagen a su medida real, sin estirarse.</p><p class="also">También lo encuentra: ancho, alto, proporción, textureSize, resolución.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="picture"><b>imagen</b> La «imagen entera» de un buffer, una textura o el teclado.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w2"><b>tamaño</b></li><li class="w1"><b>ancho</b></li><li class="w1"><b>alto</b></li><li class="w1"><b>ancho ÷ alto</b></li></ul></div>
+</article>
+<article class="kind input" id="change" data-words="derivada cambio entre pixeles fwidth dfdx dfdy borde antialias change entrada">
+<figure class="live" data-live="nodos:change"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Derivada"></canvas></figure>
+<div class="what"><h3><a href="#change">Derivada</a></h3>
+<p>Cuánto cambia un valor de este píxel a los de al lado: sirve para que una línea mida siempre lo mismo.</p><p class="caption">Las curvas de nivel de un ruido: todas las líneas miden lo mismo.</p><p class="also">También lo encuentra: cambio, entre, píxeles, fwidth, dFdx, dFdy, borde, antialias.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w0"><b>valor</b> <span class="start">0</span> El valor que se mira.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w0"><b>horizontal</b></li><li class="w0"><b>vertical</b></li></ul></div>
+</article>
+</section>
+<section class="group math" id="g-math">
+<h2>Matemática</h2>
+<article class="kind math" id="add" data-words="sumar mas add add matematica">
+<figure class="live" data-live="nodos:add"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Sumar"></canvas></figure>
+<div class="what"><h3><a href="#add">Sumar</a></h3>
+<p>a + b.</p><p class="caption">Los trazos finos son lo que entra; el grueso, lo que sale.</p><p class="also">También lo encuentra: más, add.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w0"><b>a</b> <span class="start">0</span> El primer valor.</li><li class="w0"><b>b</b> <span class="start">0</span> El segundo valor.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w0"><b>resultado</b></li></ul></div>
+</article>
+<article class="kind math" id="subtract" data-words="restar menos subtract subtract matematica">
+<figure class="live" data-live="nodos:subtract"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Restar"></canvas></figure>
+<div class="what"><h3><a href="#subtract">Restar</a></h3>
+<p>a − b.</p><p class="caption">Los trazos finos son lo que entra; el grueso, lo que sale.</p><p class="also">También lo encuentra: menos, subtract.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w0"><b>a</b> <span class="start">0</span> El primer valor.</li><li class="w0"><b>b</b> <span class="start">0</span> El segundo valor.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w0"><b>resultado</b></li></ul></div>
+</article>
+<article class="kind math" id="multiply" data-words="multiplicar por escala multiply multiply matematica">
+<figure class="live" data-live="nodos:multiply"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Multiplicar"></canvas></figure>
+<div class="what"><h3><a href="#multiply">Multiplicar</a></h3>
+<p>a × b: agranda, tiñe o enmascara.</p><p class="caption">Los trazos finos son lo que entra; el grueso, lo que sale.</p><p class="also">También lo encuentra: por, escala, multiply.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w0"><b>a</b> <span class="start">0</span> El primer valor.</li><li class="w0"><b>b</b> <span class="start">1</span> El segundo valor.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w0"><b>resultado</b></li></ul></div>
+</article>
+<article class="kind math" id="divide" data-words="dividir divide divide matematica">
+<figure class="live" data-live="nodos:divide"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Dividir"></canvas></figure>
+<div class="what"><h3><a href="#divide">Dividir</a></h3>
+<p>a ÷ b. Entre cero da cero.</p><p class="caption">1 ÷ b: cuando b crece, el resultado se achica.</p><p class="also">También lo encuentra: divide.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w0"><b>a</b> <span class="start">0</span> El primer valor.</li><li class="w0"><b>b</b> <span class="start">1</span> El segundo valor.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w0"><b>resultado</b></li></ul></div>
+</article>
+<article class="kind math" id="mulAdd" data-words="multiplicar y sumar escalar mul add muladd matematica">
+<figure class="live" data-live="nodos:mulAdd"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Multiplicar y sumar"></canvas></figure>
+<div class="what"><h3><a href="#mulAdd">Multiplicar y sumar</a></h3>
+<p>valor × escala + suma.</p><p class="caption">La onda, más baja y más arriba.</p><p class="also">También lo encuentra: escalar, mul, add.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w0"><b>valor</b> <span class="start">0</span> El valor.</li><li class="w0"><b>escala</b> <span class="start">1</span> Por cuánto se multiplica.</li><li class="w0"><b>suma</b> <span class="start">0</span> Cuánto se suma después.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w0"><b>resultado</b></li></ul></div>
+</article>
+<article class="kind math" id="oneMinus" data-words="invertir uno menos negativo one minus oneminus matematica">
+<figure class="live" data-live="nodos:oneMinus"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Invertir"></canvas></figure>
+<div class="what"><h3><a href="#oneMinus">Invertir</a></h3>
+<p>1 − valor: da vuelta una máscara.</p><p class="caption">Los trazos finos son lo que entra; el grueso, lo que sale.</p><p class="also">También lo encuentra: uno, menos, negativo, one, minus.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w0"><b>valor</b> <span class="start">0</span> El valor.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w0"><b>resultado</b></li></ul></div>
+</article>
+<article class="kind math" id="abs" data-words="absoluto  abs matematica">
+<figure class="live" data-live="nodos:abs"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Absoluto"></canvas></figure>
+<div class="what"><h3><a href="#abs">Absoluto</a></h3>
+<p>El valor sin su signo.</p><p class="caption">Los trazos finos son lo que entra; el grueso, lo que sale.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w0"><b>valor</b> <span class="start">0</span> El valor.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w0"><b>resultado</b></li></ul></div>
+</article>
+<article class="kind math" id="floor" data-words="redondear hacia abajo piso escalones floor matematica">
+<figure class="live" data-live="nodos:floor"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Redondear hacia abajo"></canvas></figure>
+<div class="what"><h3><a href="#floor">Redondear hacia abajo</a></h3>
+<p>El entero de abajo: hace escalones.</p><p class="caption">Los trazos finos son lo que entra; el grueso, lo que sale.</p><p class="also">También lo encuentra: piso, escalones.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w0"><b>valor</b> <span class="start">0</span> El valor.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w0"><b>resultado</b></li></ul></div>
+</article>
+<article class="kind math" id="fract" data-words="parte decimal repetir fract mosaico fract matematica">
+<figure class="live" data-live="nodos:fract"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Parte decimal"></canvas></figure>
+<div class="what"><h3><a href="#fract">Parte decimal</a></h3>
+<p>Lo que va después de la coma: repite una coordenada.</p><p class="caption">Los trazos finos son lo que entra; el grueso, lo que sale.</p><p class="also">También lo encuentra: repetir, fract, mosaico.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w0"><b>valor</b> <span class="start">0</span> El valor.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w0"><b>resultado</b></li></ul></div>
+</article>
+<article class="kind math" id="sine" data-words="seno onda sin sine matematica">
+<figure class="live" data-live="nodos:sine"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Seno"></canvas></figure>
+<div class="what"><h3><a href="#sine">Seno</a></h3>
+<p>Una onda de −1 a 1.</p><p class="caption">Dos vueltas: el valor va de 0 a 12.57.</p><p class="also">También lo encuentra: onda, sin.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w0"><b>valor</b> <span class="start">0</span> El valor.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w0"><b>resultado</b></li></ul></div>
+</article>
+<article class="kind math" id="cosine" data-words="coseno onda cos cosine matematica">
+<figure class="live" data-live="nodos:cosine"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Coseno"></canvas></figure>
+<div class="what"><h3><a href="#cosine">Coseno</a></h3>
+<p>Una onda de −1 a 1, un cuarto de vuelta antes que el seno.</p><p class="caption">Dos vueltas: el valor va de 0 a 12.57.</p><p class="also">También lo encuentra: onda, cos.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w0"><b>valor</b> <span class="start">0</span> El valor.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w0"><b>resultado</b></li></ul></div>
+</article>
+<article class="kind math" id="tangent" data-words="tangente tan tangent matematica">
+<figure class="live" data-live="nodos:tangent"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Tangente"></canvas></figure>
+<div class="what"><h3><a href="#tangent">Tangente</a></h3>
+<p>El seno sobre el coseno.</p><p class="caption">Los trazos finos son lo que entra; el grueso, lo que sale.</p><p class="also">También lo encuentra: tan.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w0"><b>valor</b> <span class="start">0</span> El valor.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w0"><b>resultado</b></li></ul></div>
+</article>
+<article class="kind math" id="squareRoot" data-words="raiz cuadrada sqrt squareroot matematica">
+<figure class="live" data-live="nodos:squareRoot"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Raíz cuadrada"></canvas></figure>
+<div class="what"><h3><a href="#squareRoot">Raíz cuadrada</a></h3>
+<p>El número que por sí mismo da el valor. De un negativo, cero.</p><p class="caption">Los trazos finos son lo que entra; el grueso, lo que sale.</p><p class="also">También lo encuentra: sqrt.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w0"><b>valor</b> <span class="start">0</span> El valor.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w0"><b>resultado</b></li></ul></div>
+</article>
+<article class="kind math" id="sign" data-words="signo sign sign matematica">
+<figure class="live" data-live="nodos:sign"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Signo"></canvas></figure>
+<div class="what"><h3><a href="#sign">Signo</a></h3>
+<p>−1, 0 o 1, según el valor sea negativo, cero o positivo.</p><p class="caption">Los trazos finos son lo que entra; el grueso, lo que sale.</p><p class="also">También lo encuentra: sign.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w0"><b>valor</b> <span class="start">0</span> El valor.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w0"><b>resultado</b></li></ul></div>
+</article>
+<article class="kind math" id="ceil" data-words="redondear hacia arriba techo ceil ceil matematica">
+<figure class="live" data-live="nodos:ceil"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Redondear hacia arriba"></canvas></figure>
+<div class="what"><h3><a href="#ceil">Redondear hacia arriba</a></h3>
+<p>El entero de arriba.</p><p class="caption">Los trazos finos son lo que entra; el grueso, lo que sale.</p><p class="also">También lo encuentra: techo, ceil.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w0"><b>valor</b> <span class="start">0</span> El valor.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w0"><b>resultado</b></li></ul></div>
+</article>
+<article class="kind math" id="logarithm" data-words="logaritmo log ln logarithm matematica">
+<figure class="live" data-live="nodos:logarithm"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Logaritmo"></canvas></figure>
+<div class="what"><h3><a href="#logarithm">Logaritmo</a></h3>
+<p>A qué hay que elevar e para que dé el valor.</p><p class="caption">Los trazos finos son lo que entra; el grueso, lo que sale.</p><p class="also">También lo encuentra: log, ln.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w0"><b>valor</b> <span class="start">0</span> El valor.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w0"><b>resultado</b></li></ul></div>
+</article>
+<article class="kind math" id="arccosine" data-words="arcocoseno acos angulo arccosine matematica">
+<figure class="live" data-live="nodos:arccosine"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Arcocoseno"></canvas></figure>
+<div class="what"><h3><a href="#arccosine">Arcocoseno</a></h3>
+<p>El ángulo que tiene ese coseno.</p><p class="caption">De −1 a 1: da media vuelta, de 3.14 a 0.</p><p class="also">También lo encuentra: acos, ángulo.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w0"><b>valor</b> <span class="start">0</span> El valor.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w0"><b>resultado</b></li></ul></div>
+</article>
+<article class="kind math" id="modulo" data-words="modulo mod dar la vuelta repetir resto ciclo modulo matematica">
+<figure class="live" data-live="nodos:modulo"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Módulo"></canvas></figure>
+<div class="what"><h3><a href="#modulo">Módulo</a></h3>
+<p>Lo que queda de a después de sacarle b todas las veces que entra: al llegar a b vuelve a 0.</p><p class="caption">Con b en 1.5: sube y vuelve a 0 cada vez.</p><p class="also">También lo encuentra: mod, dar, la, vuelta, repetir, resto, ciclo.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w0"><b>a</b> <span class="start">0</span> El primer valor.</li><li class="w0"><b>b</b> <span class="start">1</span> El segundo valor.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w0"><b>resultado</b></li></ul></div>
+</article>
+<article class="kind math" id="exp" data-words="exponencial  exp matematica">
+<figure class="live" data-live="nodos:exp"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Exponencial"></canvas></figure>
+<div class="what"><h3><a href="#exp">Exponencial</a></h3>
+<p>e elevado al valor.</p><p class="caption">Con valores negativos se apaga suave, como un brillo.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w0"><b>valor</b> <span class="start">0</span> El valor.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w0"><b>resultado</b></li></ul></div>
+</article>
+<article class="kind math" id="power" data-words="potencia elevar exponente contraste pow power matematica">
+<figure class="live" data-live="nodos:power"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Potencia"></canvas></figure>
+<div class="what"><h3><a href="#power">Potencia</a></h3>
+<p>base elevada al exponente: afila o suaviza una máscara.</p><p class="caption">Exponente 4: aplasta lo oscuro y deja lo claro.</p><p class="also">También lo encuentra: elevar, exponente, contraste, pow.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w0"><b>base</b> <span class="start">0</span> La base, desde 0.</li><li class="w1"><b>exponente</b> <span class="start">2</span> El exponente.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w0"><b>resultado</b></li></ul></div>
+</article>
+<article class="kind math" id="min" data-words="minimo menor min min matematica">
+<figure class="live" data-live="nodos:min"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Mínimo"></canvas></figure>
+<div class="what"><h3><a href="#min">Mínimo</a></h3>
+<p>El menor de los dos.</p><p class="caption">Los trazos finos son lo que entra; el grueso, lo que sale.</p><p class="also">También lo encuentra: menor, min.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w0"><b>a</b> <span class="start">0</span> El primer valor.</li><li class="w0"><b>b</b> <span class="start">0</span> El segundo valor.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w0"><b>resultado</b></li></ul></div>
+</article>
+<article class="kind math" id="max" data-words="maximo mayor max max matematica">
+<figure class="live" data-live="nodos:max"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Máximo"></canvas></figure>
+<div class="what"><h3><a href="#max">Máximo</a></h3>
+<p>El mayor de los dos.</p><p class="caption">Los trazos finos son lo que entra; el grueso, lo que sale.</p><p class="also">También lo encuentra: mayor, max.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w0"><b>a</b> <span class="start">0</span> El primer valor.</li><li class="w0"><b>b</b> <span class="start">0</span> El segundo valor.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w0"><b>resultado</b></li></ul></div>
+</article>
+<article class="kind math" id="smoothMin" data-words="minimo suave  smoothmin matematica">
+<figure class="live" data-live="nodos:smoothMin"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Mínimo suave"></canvas></figure>
+<div class="what"><h3><a href="#smoothMin">Mínimo suave</a></h3>
+<p>El menor de los dos, redondeado donde se juntan.</p><p class="caption">Los trazos finos son lo que entra; el grueso, lo que sale.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w0"><b>a</b> <span class="start">0</span> El primer valor.</li><li class="w0"><b>b</b> <span class="start">0</span> El segundo valor.</li><li class="w1"><b>redondeo</b> <span class="start">0.1</span> Qué tan ancha es la unión, en las unidades de los valores. En 0 no redondea.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w0"><b>resultado</b></li></ul></div>
+</article>
+<article class="kind math" id="smoothMax" data-words="maximo suave  smoothmax matematica">
+<figure class="live" data-live="nodos:smoothMax"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Máximo suave"></canvas></figure>
+<div class="what"><h3><a href="#smoothMax">Máximo suave</a></h3>
+<p>El mayor de los dos, redondeado donde se juntan.</p><p class="caption">Los trazos finos son lo que entra; el grueso, lo que sale.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w0"><b>a</b> <span class="start">0</span> El primer valor.</li><li class="w0"><b>b</b> <span class="start">0</span> El segundo valor.</li><li class="w1"><b>redondeo</b> <span class="start">0.1</span> Qué tan ancha es la unión, en las unidades de los valores. En 0 no redondea.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w0"><b>resultado</b></li></ul></div>
+</article>
+<article class="kind math" id="saturate" data-words="limitar de 0 a 1 saturar clamp saturate matematica">
+<figure class="live" data-live="nodos:saturate"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Limitar de 0 a 1"></canvas></figure>
+<div class="what"><h3><a href="#saturate">Limitar de 0 a 1</a></h3>
+<p>Lo que se pasa de 0 o de 1 queda ahí.</p><p class="caption">Los trazos finos son lo que entra; el grueso, lo que sale.</p><p class="also">También lo encuentra: saturar, clamp.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w0"><b>valor</b> <span class="start">0</span> El valor.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w0"><b>resultado</b></li></ul></div>
+</article>
+<article class="kind math" id="clamp" data-words="limitar clamp clamp matematica">
+<figure class="live" data-live="nodos:clamp"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Limitar"></canvas></figure>
+<div class="what"><h3><a href="#clamp">Limitar</a></h3>
+<p>Deja el valor entre un mínimo y un máximo.</p><p class="caption">Entre 0.3 y 0.7.</p><p class="also">También lo encuentra: clamp.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w0"><b>valor</b> <span class="start">0</span> El valor.</li><li class="w1"><b>mínimo</b> <span class="start">0</span> Lo menos que puede ser.</li><li class="w1"><b>máximo</b> <span class="start">1</span> Lo más que puede ser.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w0"><b>resultado</b></li></ul></div>
+</article>
+<article class="kind math" id="step" data-words="escalon corte umbral step step matematica">
+<figure class="live" data-live="nodos:step"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Escalón"></canvas></figure>
+<div class="what"><h3><a href="#step">Escalón</a></h3>
+<p>0 antes del borde, 1 desde ahí.</p><p class="caption">Los trazos finos son lo que entra; el grueso, lo que sale.</p><p class="also">También lo encuentra: corte, umbral, step.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w1"><b>borde</b> <span class="start">0.5</span> Dónde pasa de 0 a 1.</li><li class="w0"><b>valor</b> <span class="start">0</span> El valor que se compara.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w0"><b>resultado</b></li></ul></div>
+</article>
+<article class="kind math" id="smoothstep" data-words="rampa suave smoothstep transicion smoothstep matematica">
+<figure class="live" data-live="nodos:smoothstep"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Rampa suave"></canvas></figure>
+<div class="what"><h3><a href="#smoothstep">Rampa suave</a></h3>
+<p>Sube suave de 0 a 1 entre dos valores.</p><p class="caption">Desde 0.2 hasta 0.8.</p><p class="also">También lo encuentra: smoothstep, transición.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w1"><b>desde</b> <span class="start">0</span> Dónde empieza, en 0.</li><li class="w1"><b>hasta</b> <span class="start">1</span> Dónde termina, en 1.</li><li class="w0"><b>valor</b> <span class="start">0</span> El valor sobre la rampa.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w0"><b>resultado</b></li></ul></div>
+</article>
+<article class="kind math" id="remap" data-words="cambiar de rango remap escalar mapear remap matematica">
+<figure class="live" data-live="nodos:remap"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Cambiar de rango"></canvas></figure>
+<div class="what"><h3><a href="#remap">Cambiar de rango</a></h3>
+<p>Pasa el valor de un rango a otro.</p><p class="caption">Una onda de −1 a 1 pasa a ir de 0 a 1.</p><p class="also">También lo encuentra: remap, escalar, mapear.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w0"><b>valor</b> <span class="start">0</span> El valor.</li><li class="w2"><b>de</b> <span class="start">0 y 1</span> El rango en el que está: mínimo y máximo.</li><li class="w2"><b>a</b> <span class="start">0 y 1</span> El rango al que va: mínimo y máximo.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w0"><b>resultado</b></li></ul></div>
+</article>
+<article class="kind math" id="mix" data-words="mezclar interpolar degradado colores mix lerp mix matematica">
+<figure class="live" data-live="nodos:mix"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Mezclar"></canvas></figure>
+<div class="what"><h3><a href="#mix">Mezclar</a></h3>
+<p>Va de a hasta b mientras la mezcla va de 0 a 1.</p><p class="caption">La mezcla crece de izquierda a derecha.</p><p class="also">También lo encuentra: interpolar, degradado, colores, mix, lerp.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w3"><b>a</b> <span class="start"><i class="swatch" style="background:#000000"></i>#000000</span> Lo que da la mezcla en 0.</li><li class="w3"><b>b</b> <span class="start"><i class="swatch" style="background:#ffffff"></i>#ffffff</span> Lo que da la mezcla en 1.</li><li class="w1"><b>mezcla</b> <span class="start">0.5</span> Cuánto de b, de 0 a 1.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w0"><b>resultado</b></li></ul></div>
+</article>
+<article class="kind math" id="trunc" data-words="truncar parte entera int trunc trunc matematica">
+<figure class="live" data-live="nodos:trunc"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Truncar"></canvas></figure>
+<div class="what"><h3><a href="#trunc">Truncar</a></h3>
+<p>El número sin lo que va después de la coma.</p><p class="caption">Para los dos lados va hacia el 0.</p><p class="also">También lo encuentra: parte, entera, int, trunc.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w0"><b>valor</b> <span class="start">0</span> El valor.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w0"><b>resultado</b></li></ul></div>
+</article>
+<article class="kind math" id="intDivide" data-words="division entera entero cociente intdivide matematica">
+<figure class="live" data-live="nodos:intDivide"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo División entera"></canvas></figure>
+<div class="what"><h3><a href="#intDivide">División entera</a></h3>
+<p>Cuántas veces entra b en a, sin decimales.</p><p class="caption">Con b en 3: sube uno cada tres.</p><p class="also">También lo encuentra: entero, cociente.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w0"><b>a</b> <span class="start">0</span> El primer número.</li><li class="w0"><b>b</b> <span class="start">1</span> El segundo número.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w0"><b>resultado</b></li></ul></div>
+</article>
+<article class="kind math" id="remainder" data-words="resto modulo sobra vuelta par impar mod remainder matematica">
+<figure class="live" data-live="nodos:remainder"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Resto"></canvas></figure>
+<div class="what"><h3><a href="#remainder">Resto</a></h3>
+<p>Lo que sobra al dividir a por b, con números enteros.</p><p class="caption">Con b en 4: 0, 1, 2, 3 y de nuevo.</p><p class="also">También lo encuentra: módulo, sobra, vuelta, par, impar, mod.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w0"><b>a</b> <span class="start">0</span> El primer número.</li><li class="w0"><b>b</b> <span class="start">2</span> El segundo número.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w0"><b>resultado</b></li></ul></div>
+</article>
+<article class="kind math" id="bits" data-words="operacion de bits bits binario mascara and or xor desplazar bits matematica">
+<figure class="live" data-live="nodos:bits"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Operación de bits"></canvas></figure>
+<div class="what"><h3><a href="#bits">Operación de bits</a></h3>
+<p>Trata dos números enteros como filas de unos y ceros. AND deja los unos que tienen los dos; OR, los de cualquiera; XOR, los de uno solo; AND NOT, los de a que b no tiene.</p><p class="caption">Dónde la columna y la fila no comparten ningún uno: sale un triángulo de Sierpinski.</p><p class="also">También lo encuentra: bits, binario, máscara, and, or, xor, desplazar.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w0"><b>a</b> <span class="start">0</span> El primer número.</li><li class="w0"><b>b</b> <span class="start">1</span> El segundo número o, al correr, cuántos lugares.</li></ul><h4>Ajustes</h4><ul class="pins plain"><li><b>operación</b> AND, OR, XOR, AND NOT, Correr (&lt;&lt;), Correr (&gt;&gt;).</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w0"><b>resultado</b></li></ul></div>
+</article>
+</section>
+<section class="group vector" id="g-vector">
+<h2>Vectores</h2>
+<article class="kind vector" id="combine" data-words="armar vector combinar combine vec2 vec3 rgb xy combine vectores">
+<figure class="live" data-live="nodos:combine"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Armar vector"></canvas></figure>
+<div class="what"><h3><a href="#combine">Armar vector</a></h3>
+<p>Cuatro números en un vector o un color.</p><p class="caption">u en el rojo y v en el azul.</p><p class="also">También lo encuentra: combinar, combine, vec2, vec3, rgb, xy.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w1"><b>x</b> <span class="start">0</span> Queda en x (rojo).</li><li class="w1"><b>y</b> <span class="start">0</span> Queda en y (verde).</li><li class="w1"><b>z</b> <span class="start">0</span> Queda en z (azul).</li><li class="w1"><b>w</b> <span class="start">0</span> Queda en w.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w3"><b>vector</b></li></ul></div>
+</article>
+<article class="kind vector" id="split" data-words="separar vector split canales rgb split vectores">
+<figure class="live" data-live="nodos:split"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Separar vector"></canvas></figure>
+<div class="what"><h3><a href="#split">Separar vector</a></h3>
+<p>Cada componente por su lado.</p><p class="caption">El rojo, el verde y el azul de una imagen.</p><p class="also">También lo encuentra: split, canales, rgb.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w3"><b>vector</b> <span class="start">0 y 0 y 0</span> El vector o color.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w1"><b>x</b></li><li class="w1"><b>y</b></li><li class="w1"><b>z</b></li><li class="w1"><b>w</b></li></ul></div>
+</article>
+<article class="kind vector" id="swizzle" data-words="reordenar swizzle intercambiar swizzle vectores">
+<figure class="live" data-live="nodos:swizzle"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Reordenar"></canvas></figure>
+<div class="what"><h3><a href="#swizzle">Reordenar</a></h3>
+<p>Elige y reordena componentes: yx los da vuelta, xxx repite el primero.</p><p class="caption">A la derecha, zxy: los colores cambian de lugar.</p><p class="also">También lo encuentra: swizzle, intercambiar.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w3"><b>vector</b> <span class="start">0 y 0 y 0</span> El vector o color.</li></ul><h4>Ajustes</h4><ul class="pins plain"><li><b>orden</b> con x, y, z y w, hasta cuatro letras. Empieza en yx.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w0"><b>resultado</b></li></ul></div>
+</article>
+<article class="kind vector" id="length" data-words="largo length modulo length vectores">
+<figure class="live" data-live="nodos:length"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Largo"></canvas></figure>
+<div class="what"><h3><a href="#length">Largo</a></h3>
+<p>Qué tan largo es un vector.</p><p class="caption">Cuánto hay desde la esquina de abajo, en anillos.</p><p class="also">También lo encuentra: length, módulo.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w3"><b>vector</b> <span class="start">0 y 0 y 0</span> El vector.</li></ul><h4>Ajustes</h4><ul class="pins plain"><li><b>componentes</b> x, y, z, x, y, x, y, z, w.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w1"><b>valor</b></li></ul></div>
+</article>
+<article class="kind vector" id="distance" data-words="distancia distance distance vectores">
+<figure class="live" data-live="nodos:distance"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Distancia"></canvas></figure>
+<div class="what"><h3><a href="#distance">Distancia</a></h3>
+<p>Qué tan lejos están dos puntos.</p><p class="caption">La distancia al centro, en anillos.</p><p class="also">También lo encuentra: distance.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w2"><b>a</b> El primer punto. Sin cable: el lugar de este píxel.</li><li class="w2"><b>b</b> <span class="start">0.5 y 0.5</span> El segundo punto.</li></ul><h4>Ajustes</h4><ul class="pins plain"><li><b>componentes</b> x, y, z, x, y, x, y, z, w.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w1"><b>valor</b></li></ul></div>
+</article>
+<article class="kind vector" id="dot" data-words="producto escalar dot punto dot vectores">
+<figure class="live" data-live="nodos:dot"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Producto escalar"></canvas></figure>
+<div class="what"><h3><a href="#dot">Producto escalar</a></h3>
+<p>Cuánto apuntan para el mismo lado.</p><p class="caption">Claro para el lado al que apunta el otro vector.</p><p class="also">También lo encuentra: dot, punto.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w3"><b>a</b> <span class="start">0 y 0 y 0</span> El primer vector.</li><li class="w3"><b>b</b> <span class="start">0 y 0 y 0</span> El segundo vector.</li></ul><h4>Ajustes</h4><ul class="pins plain"><li><b>componentes</b> x, y, z, x, y, x, y, z, w.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w1"><b>valor</b></li></ul></div>
+</article>
+<article class="kind vector" id="cross" data-words="producto vectorial cross cross vectores">
+<figure class="live" data-live="nodos:cross"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Producto vectorial"></canvas></figure>
+<div class="what"><h3><a href="#cross">Producto vectorial</a></h3>
+<p>La dirección perpendicular a los dos vectores.</p><p class="caption">Una dirección que da la vuelta al centro, pintada.</p><p class="also">También lo encuentra: cross.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w3"><b>a</b> <span class="start">0 y 0 y 0</span> El primer vector.</li><li class="w3"><b>b</b> <span class="start">0 y 0 y 0</span> El segundo vector.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w3"><b>vector</b></li></ul></div>
+</article>
+<article class="kind vector" id="normalize" data-words="normalizar normalize normalize vectores">
+<figure class="live" data-live="nodos:normalize"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Normalizar"></canvas></figure>
+<div class="what"><h3><a href="#normalize">Normalizar</a></h3>
+<p>La misma dirección, con largo 1.</p><p class="caption">La dirección desde el centro, pintada: no importa qué tan lejos.</p><p class="also">También lo encuentra: normalize.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w3"><b>vector</b> <span class="start">0 y 0 y 0</span> El vector.</li></ul><h4>Ajustes</h4><ul class="pins plain"><li><b>componentes</b> x, y, z, x, y.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w3"><b>vector</b></li></ul></div>
+</article>
+<article class="kind vector" id="reflect" data-words="reflejar reflect rebotar reflejo espejo reflect vectores">
+<figure class="live" data-live="nodos:reflect"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Reflejar"></canvas></figure>
+<div class="what"><h3><a href="#reflect">Reflejar</a></h3>
+<p>La dirección después de rebotar en una superficie.</p><p class="caption">Una bola espejada: el color depende de para dónde rebota la mirada.</p><p class="also">También lo encuentra: reflect, rebotar, reflejo, espejo.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w3"><b>dirección</b> <span class="start">0 y 0 y 0</span> Para dónde va.</li><li class="w3"><b>normal</b> <span class="start">0 y 0 y 0</span> Para dónde mira la superficie, con largo 1.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w3"><b>vector</b></li></ul></div>
+</article>
+<article class="kind vector" id="angle" data-words="angulo atan atan2 polar girar angle vectores">
+<figure class="live" data-live="nodos:angle"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Ángulo"></canvas></figure>
+<div class="what"><h3><a href="#angle">Ángulo</a></h3>
+<p>Para dónde apunta un vector, en radianes: 0 a la derecha, y crece en sentido antihorario hasta 3.14, que es la izquierda.</p><p class="caption">Dividido por 6.28 da una vuelta del arcoíris.</p><p class="also">También lo encuentra: atan, atan2, polar, girar.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w1"><b>y</b> <span class="start">0</span> Cuánto va para arriba.</li><li class="w1"><b>x</b> <span class="start">1</span> Cuánto va para el costado.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w1"><b>valor</b></li></ul></div>
+</article>
+</section>
+<section class="group coordinates" id="g-coordinates">
+<h2>Coordenadas</h2>
+<article class="kind coordinates" id="tiling" data-words="mosaico tiling escala repetir agrandar achicar tiling coordenadas">
+<figure class="live" data-live="nodos:tiling"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Mosaico"></canvas></figure>
+<div class="what"><h3><a href="#tiling">Mosaico</a></h3>
+<p>Repite y mueve una coordenada.</p><p class="caption">4 × 4, con Parte decimal: el círculo se repite.</p><p class="also">También lo encuentra: tiling, escala, repetir, agrandar, achicar.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w2"><b>coordenada</b> Dónde se lee. Sin cable: el lugar de este píxel, con el centro en 0.5.</li><li class="w2"><b>veces</b> <span class="start">1 y 1</span> Cuántas veces entra, a lo ancho y a lo alto.</li><li class="w2"><b>mover</b> <span class="start">0 y 0</span> Se suma al resultado, para correrlo.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w2"><b>coordenada</b></li><li class="w1"><b>u</b></li><li class="w1"><b>v</b></li></ul></div>
+</article>
+<article class="kind coordinates" id="panner" data-words="desplazar panner scroll animar mover panner coordenadas">
+<figure class="live" data-live="nodos:panner" data-hover><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Desplazar"></canvas><button type="button">Animar</button></figure>
+<div class="what"><h3><a href="#panner">Desplazar</a></h3>
+<p>Mueve una coordenada con el tiempo.</p><p class="also">También lo encuentra: panner, scroll, animar, mover.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w2"><b>coordenada</b> Dónde se lee. Sin cable: el lugar de este píxel, con el centro en 0.5.</li><li class="w2"><b>velocidad</b> <span class="start">0.1 y 0</span> Cuánto avanza por segundo, a lo ancho y a lo alto. El tiempo ya está adentro.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w2"><b>coordenada</b></li><li class="w1"><b>u</b></li><li class="w1"><b>v</b></li></ul></div>
+</article>
+<article class="kind coordinates" id="rotator" data-words="rotar girar rotate vuelta rotator coordenadas">
+<figure class="live" data-live="nodos:rotator" data-hover><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Rotar"></canvas><button type="button">Animar</button></figure>
+<div class="what"><h3><a href="#rotator">Rotar</a></h3>
+<p>Gira una coordenada alrededor de un centro.</p><p class="caption">Con el tiempo lento en las vueltas.</p><p class="also">También lo encuentra: girar, rotate, vuelta.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w2"><b>coordenada</b> Dónde se lee. Sin cable: el lugar de este píxel, con el centro en 0.5.</li><li class="w2"><b>centro</b> <span class="start">0.5 y 0.5</span> El centro del efecto.</li><li class="w1"><b>vueltas</b> <span class="start">0</span> Cuánto gira: 1 es una vuelta entera. Conectale el tiempo para que gire sola.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w2"><b>coordenada</b></li><li class="w1"><b>u</b></li><li class="w1"><b>v</b></li></ul></div>
+</article>
+<article class="kind coordinates" id="polar" data-words="coordenadas polares polar radio angulo circulo polar coordenadas">
+<figure class="live" data-live="nodos:polar"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Coordenadas polares"></canvas></figure>
+<div class="what"><h3><a href="#polar">Coordenadas polares</a></h3>
+<p>Una coordenada como distancia y ángulo desde un centro.</p><p class="caption">El ángulo por 8, con Parte decimal: ocho rayos.</p><p class="also">También lo encuentra: polar, radio, ángulo, círculo.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w2"><b>coordenada</b> Dónde se lee. Sin cable: el lugar de este píxel, con el centro en 0.5.</li><li class="w2"><b>centro</b> <span class="start">0.5 y 0.5</span> El centro del efecto.</li><li class="w1"><b>escala del radio</b> <span class="start">1</span> Multiplica la distancia.</li><li class="w1"><b>escala del ángulo</b> <span class="start">1</span> Multiplica el ángulo: cuántas veces da la vuelta.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w2"><b>radio y ángulo</b></li><li class="w1"><b>radio</b></li><li class="w1"><b>ángulo</b></li></ul></div>
+</article>
+<article class="kind coordinates" id="twirl" data-words="remolino twirl espiral twirl coordenadas">
+<figure class="live" data-live="nodos:twirl"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Remolino"></canvas></figure>
+<div class="what"><h3><a href="#twirl">Remolino</a></h3>
+<p>Enrosca una coordenada alrededor de un centro.</p><p class="also">También lo encuentra: twirl, espiral.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w2"><b>coordenada</b> Dónde se lee. Sin cable: el lugar de este píxel, con el centro en 0.5.</li><li class="w2"><b>centro</b> <span class="start">0.5 y 0.5</span> El centro del efecto.</li><li class="w1"><b>fuerza</b> <span class="start">10</span> Cuánto deforma. Negativa, para el otro lado.</li><li class="w2"><b>mover</b> <span class="start">0 y 0</span> Se suma al resultado, para correrlo.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w2"><b>coordenada</b></li><li class="w1"><b>u</b></li><li class="w1"><b>v</b></li></ul></div>
+</article>
+<article class="kind coordinates" id="radialShear" data-words="cizalla radial radial shear corte espiral radialshear coordenadas">
+<figure class="live" data-live="nodos:radialShear"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Cizalla radial"></canvas></figure>
+<div class="what"><h3><a href="#radialShear">Cizalla radial</a></h3>
+<p>Tuerce una coordenada en espiral, más fuerte lejos del centro.</p><p class="also">También lo encuentra: radial, shear, corte, espiral.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w2"><b>coordenada</b> Dónde se lee. Sin cable: el lugar de este píxel, con el centro en 0.5.</li><li class="w2"><b>centro</b> <span class="start">0.5 y 0.5</span> El centro del efecto.</li><li class="w1"><b>fuerza</b> <span class="start">10</span> Cuánto deforma. Negativa, para el otro lado.</li><li class="w2"><b>mover</b> <span class="start">0 y 0</span> Se suma al resultado, para correrlo.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w2"><b>coordenada</b></li><li class="w1"><b>u</b></li><li class="w1"><b>v</b></li></ul></div>
+</article>
+<article class="kind coordinates" id="spherize" data-words="esferizar spherize esfera lente bulto spherize coordenadas">
+<figure class="live" data-live="nodos:spherize"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Esferizar"></canvas></figure>
+<div class="what"><h3><a href="#spherize">Esferizar</a></h3>
+<p>Infla una coordenada como una lente.</p><p class="also">También lo encuentra: spherize, esfera, lente, bulto.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w2"><b>coordenada</b> Dónde se lee. Sin cable: el lugar de este píxel, con el centro en 0.5.</li><li class="w2"><b>centro</b> <span class="start">0.5 y 0.5</span> El centro del efecto.</li><li class="w1"><b>fuerza</b> <span class="start">10</span> Cuánto deforma. Negativa, para el otro lado.</li><li class="w2"><b>mover</b> <span class="start">0 y 0</span> Se suma al resultado, para correrlo.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w2"><b>coordenada</b></li><li class="w1"><b>u</b></li><li class="w1"><b>v</b></li></ul></div>
+</article>
+</section>
+<section class="group noise" id="g-noise">
+<h2>Ruido</h2>
+<article class="kind noise" id="fractalNoise" data-words="ruido fractal noise nubes humo perlin simplex fbm fractalnoise ruido">
+<figure class="live" data-live="nodos:fractalNoise" data-hover><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Ruido fractal"></canvas><button type="button">Animar</button></figure>
+<div class="what"><h3><a href="#fractalNoise">Ruido fractal</a></h3>
+<p>Azar suave, en capas para darle detalle: nubes, humo, agua.</p><p class="caption">Con distorsión 0.8, y el tiempo lento en la fase.</p><p class="also">También lo encuentra: noise, nubes, humo, perlin, simplex, fbm.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w2"><b>coordenada</b> Dónde se lee. Sin cable: el lugar de este píxel, con el centro en 0.5.</li><li class="w1"><b>escala</b> <span class="start">4</span> Cuántas manchas entran de 0 a 1: más alta, más finas.</li><li class="w1"><b>octavas</b> <span class="start">4</span> Capas de detalle, de 1 a 8. Cada una cuesta más.</li><li class="w1"><b>rugosidad</b> <span class="start">0.5</span> Cuánto pesa cada capa frente a la anterior, de 0 a 1.</li><li class="w1"><b>lacunaridad</b> <span class="start">2</span> Cuánto más fina es cada capa.</li><li class="w1"><b>distorsión</b> <span class="start">0</span> Se deforma con su propio ruido: mármol, humo.</li><li class="w1"><b>fase</b> <span class="start">0</span> Cambia el ruido en su lugar. Conectale el tiempo para animarlo.</li><li class="w2"><b>repetición</b> <span class="start">0 y 0</span> Cuántas celdas entran de 0 a 1 antes de repetirse, sin que se note el corte. En 0 no se repite.</li></ul><h4>Ajustes</h4><ul class="pins plain"><li><b>base</b> Perlin, Simplex, Valor.</li><li><b>tipo</b> Suave (fBm), Turbulento, Con crestas.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w1"><b>valor</b></li><li class="w3"><b>color</b></li></ul></div>
+</article>
+<article class="kind noise" id="whiteNoise" data-words="ruido blanco white noise grano estatica azar whitenoise ruido">
+<figure class="live" data-live="nodos:whiteNoise"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Ruido blanco"></canvas></figure>
+<div class="what"><h3><a href="#whiteNoise">Ruido blanco</a></h3>
+<p>Un valor al azar por celda.</p><p class="caption">Escala 14, para ver las celdas.</p><p class="also">También lo encuentra: white, noise, grano, estática, azar.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w2"><b>coordenada</b> Dónde se lee. Sin cable: el lugar de este píxel, con el centro en 0.5.</li><li class="w1"><b>escala</b> <span class="start">40</span> Cuántas celdas entran de 0 a 1.</li><li class="w2"><b>repetición</b> <span class="start">0 y 0</span> Cuántas celdas entran de 0 a 1 antes de repetirse, sin que se note el corte. En 0 no se repite.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w1"><b>valor</b></li></ul></div>
+</article>
+<article class="kind noise" id="voronoi" data-words="voronoi celdas cellular worley piedras voronoi ruido">
+<figure class="live" data-live="nodos:voronoi" data-hover><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Voronoi"></canvas><button type="button">Animar</button></figure>
+<div class="what"><h3><a href="#voronoi">Voronoi</a></h3>
+<p>Celdas alrededor de puntos al azar: piedras, burbujas, vitrales.</p><p class="caption">«celda» le da el color a cada una; «borde», el plomo.</p><p class="also">También lo encuentra: celdas, cellular, worley, piedras.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w2"><b>coordenada</b> Dónde se lee. Sin cable: el lugar de este píxel, con el centro en 0.5.</li><li class="w1"><b>escala</b> <span class="start">5</span> Cuántas celdas entran de 0 a 1.</li><li class="w1"><b>azar</b> <span class="start">1</span> 0 es una grilla pareja; 1, puntos en cualquier lado.</li><li class="w1"><b>fase</b> <span class="start">0</span> Mueve los puntos en círculos. Conectale el tiempo para animarlo.</li><li class="w1"><b>suavidad</b> <span class="start">0</span> Redondea las distancias y el borde, de 0 a 1.</li><li class="w2"><b>repetición</b> <span class="start">0 y 0</span> Cuántas celdas entran de 0 a 1 antes de repetirse, sin que se note el corte. En 0 no se repite.</li></ul><h4>Ajustes</h4><ul class="pins plain"><li><b>forma</b> Redondas, Rombos, Cuadradas.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w1"><b>distancia</b></li><li class="w1"><b>segunda distancia</b></li><li class="w1"><b>borde</b></li><li class="w1"><b>celda</b></li><li class="w2"><b>punto</b></li></ul></div>
+</article>
+</section>
+<section class="group shape" id="g-shape">
+<h2>Formas</h2>
+<article class="kind shape" id="circle" data-words="circulo disco circle sol luna circle formas">
+<figure class="live" data-live="nodos:circle"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Círculo"></canvas></figure>
+<div class="what"><h3><a href="#circle">Círculo</a></h3>
+<p>Un disco en el centro: 1 adentro, 0 afuera.</p><p class="also">También lo encuentra: disco, circle, sol, luna.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w2"><b>coordenada</b> Dónde se lee. Sin cable: el lugar de este píxel, con el centro en 0.5.</li><li class="w1"><b>radio</b> <span class="start">0.3</span> El radio.</li><li class="w1"><b>suavidad</b> <span class="start">0.005</span> Qué tan difuso es el borde.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w1"><b>valor</b></li></ul></div>
+</article>
+<article class="kind shape" id="rectangle" data-words="rectangulo caja cuadrado rectangle rectangle formas">
+<figure class="live" data-live="nodos:rectangle"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Rectángulo"></canvas></figure>
+<div class="what"><h3><a href="#rectangle">Rectángulo</a></h3>
+<p>Un rectángulo en el centro: 1 adentro, 0 afuera.</p><p class="also">También lo encuentra: caja, cuadrado, rectangle.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w2"><b>coordenada</b> Dónde se lee. Sin cable: el lugar de este píxel, con el centro en 0.5.</li><li class="w2"><b>tamaño</b> <span class="start">0.6 y 0.35</span> El ancho y el alto.</li><li class="w1"><b>suavidad</b> <span class="start">0.005</span> Qué tan difuso es el borde.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w1"><b>valor</b></li></ul></div>
+</article>
+<article class="kind shape" id="ring" data-words="anillo aro ring ring formas">
+<figure class="live" data-live="nodos:ring"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Anillo"></canvas></figure>
+<div class="what"><h3><a href="#ring">Anillo</a></h3>
+<p>Un círculo sin el centro.</p><p class="also">También lo encuentra: aro, ring.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w2"><b>coordenada</b> Dónde se lee. Sin cable: el lugar de este píxel, con el centro en 0.5.</li><li class="w1"><b>radio</b> <span class="start">0.3</span> El radio.</li><li class="w1"><b>grosor</b> <span class="start">0.05</span> Qué tan grueso es.</li><li class="w1"><b>suavidad</b> <span class="start">0.005</span> Qué tan difuso es el borde.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w1"><b>valor</b></li></ul></div>
+</article>
+<article class="kind shape" id="polygon" data-words="poligono triangulo hexagono polygon polygon formas">
+<figure class="live" data-live="nodos:polygon"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Polígono"></canvas></figure>
+<div class="what"><h3><a href="#polygon">Polígono</a></h3>
+<p>Un polígono de lados iguales.</p><p class="also">También lo encuentra: triángulo, hexágono, polygon.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w2"><b>coordenada</b> Dónde se lee. Sin cable: el lugar de este píxel, con el centro en 0.5.</li><li class="w1"><b>lados</b> <span class="start">6</span> Cuántos lados, desde 3.</li><li class="w1"><b>radio</b> <span class="start">0.3</span> Del centro a un lado.</li><li class="w1"><b>suavidad</b> <span class="start">0.005</span> Qué tan difuso es el borde.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w1"><b>valor</b></li></ul></div>
+</article>
+<article class="kind shape" id="checker" data-words="damero tablero ajedrez checker checker formas">
+<figure class="live" data-live="nodos:checker"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Damero"></canvas></figure>
+<div class="what"><h3><a href="#checker">Damero</a></h3>
+<p>Un tablero de casillas, como el de ajedrez.</p><p class="also">También lo encuentra: tablero, ajedrez, checker.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w2"><b>coordenada</b> Dónde se lee. Sin cable: el lugar de este píxel, con el centro en 0.5.</li><li class="w2"><b>casillas</b> <span class="start">8 y 8</span> Cuántas casillas, a lo ancho y a lo alto.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w1"><b>valor</b></li></ul></div>
+</article>
+</section>
+<section class="group color" id="g-color">
+<h2>Color</h2>
+<article class="kind color" id="blend" data-words="fusionar colores blend fundir capa pantalla superponer multiplicar blend color">
+<figure class="live" data-live="nodos:blend"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Fusionar colores"></canvas></figure>
+<div class="what"><h3><a href="#blend">Fusionar colores</a></h3>
+<p>Combina dos colores como las capas de un editor de imágenes.</p><p class="caption">Multiplicar, con un círculo celeste arriba.</p><p class="also">También lo encuentra: blend, fundir, capa, pantalla, superponer, multiplicar.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w3"><b>abajo</b> <span class="start"><i class="swatch" style="background:#000000"></i>#000000</span> El color de abajo.</li><li class="w3"><b>arriba</b> <span class="start"><i class="swatch" style="background:#ffffff"></i>#ffffff</span> El color de arriba.</li><li class="w1"><b>opacidad</b> <span class="start">1</span> Cuánto se ve la mezcla, de 0 a 1.</li></ul><h4>Ajustes</h4><ul class="pins plain"><li><b>modo</b> Multiplicar, Pantalla, Superponer, Sumar, Aclarar, Oscurecer.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w3"><b>color</b></li><li class="w1"><b>rojo</b></li><li class="w1"><b>verde</b></li><li class="w1"><b>azul</b></li></ul></div>
+</article>
+<article class="kind color" id="desaturate" data-words="desaturar gris saturacion blanco y negro desaturate color">
+<figure class="live" data-live="nodos:desaturate"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Desaturar"></canvas></figure>
+<div class="what"><h3><a href="#desaturate">Desaturar</a></h3>
+<p>Lleva un color hacia el gris.</p><p class="caption">La mitad derecha, en gris.</p><p class="also">También lo encuentra: gris, saturación, blanco, y, negro.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w3"><b>color</b> <span class="start"><i class="swatch" style="background:#ffffff"></i>#ffffff</span> El color.</li><li class="w1"><b>cantidad</b> <span class="start">1</span> 0 lo deja igual; 1, gris.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w3"><b>color</b></li><li class="w1"><b>rojo</b></li><li class="w1"><b>verde</b></li><li class="w1"><b>azul</b></li></ul></div>
+</article>
+<article class="kind color" id="luminance" data-words="luminancia brillo luminosidad luminance luminance color">
+<figure class="live" data-live="nodos:luminance"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Luminancia"></canvas></figure>
+<div class="what"><h3><a href="#luminance">Luminancia</a></h3>
+<p>Qué tan claro se ve un color, en un número.</p><p class="caption">El brillo de una imagen, pintado con dos colores.</p><p class="also">También lo encuentra: brillo, luminosidad, luminance.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w3"><b>color</b> <span class="start"><i class="swatch" style="background:#ffffff"></i>#ffffff</span> El color.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w1"><b>valor</b></li></ul></div>
+</article>
+<article class="kind color" id="rainbow" data-words="arcoiris rainbow paleta matiz hue rainbow color">
+<figure class="live" data-live="nodos:rainbow" data-hover><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Arcoíris"></canvas><button type="button">Animar</button></figure>
+<div class="what"><h3><a href="#rainbow">Arcoíris</a></h3>
+<p>Todos los colores en una vuelta: cada unidad de la fase da una.</p><p class="also">También lo encuentra: rainbow, paleta, matiz, hue.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w1"><b>fase</b> <span class="start">0</span> En qué parte de la vuelta. Conectale el tiempo, un ruido o una distancia.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w3"><b>color</b></li><li class="w1"><b>rojo</b></li><li class="w1"><b>verde</b></li><li class="w1"><b>azul</b></li></ul></div>
+</article>
+</section>
+<section class="group flow" id="g-flow">
+<h2>Lógica</h2>
+<article class="kind flow" id="if" data-words="si condicion elegir entonces sino if else select rama branch if logica">
+<figure class="live" data-live="nodos:if" data-hover><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Si"></canvas><button type="button">Animar</button></figure>
+<div class="what"><h3><a href="#if">Si</a></h3>
+<p>Da una cosa u otra según una condición, y solo calcula la que toca: lo que se conecta del otro lado no gasta.</p><p class="caption">De un lado del corte solo se calcula el ruido; del otro, solo el damero.</p><p class="also">También lo encuentra: condición, elegir, entonces, sino, if, else, select, rama, branch.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w1"><b>condición</b> <span class="start">0</span> Se cumple con más de 0.5.</li><li class="w0"><b>si es así</b> <span class="start">0</span> Lo que da cuando la condición se cumple.</li><li class="w0"><b>si no</b> <span class="start">0</span> Lo que da cuando no se cumple.</li></ul><h4>Ajustes</h4><ul class="pins plain"><li><b>cuántos</b> <span class="start">1</span> Para sumar o sacar.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w0"><b>resultado</b></li></ul></div>
+</article>
+<article class="kind flow" id="compare" data-words="comparar mayor menor igual distinto condicion compare compare logica">
+<figure class="live" data-live="nodos:compare"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Comparar"></canvas></figure>
+<div class="what"><h3><a href="#compare">Comparar</a></h3>
+<p>1 si se cumple, 0 si no.</p><p class="caption">Es mayor que 0.5: 1 cuando la onda está arriba de la mitad.</p><p class="also">También lo encuentra: mayor, menor, igual, distinto, condición, compare.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w0"><b>a</b> <span class="start">0</span> Lo que se compara.</li><li class="w0"><b>b</b> <span class="start">0</span> Contra qué.</li></ul><h4>Ajustes</h4><ul class="pins plain"><li><b>a</b> es menor que, es menor o igual a, es mayor que, es mayor o igual a, es igual a, es distinto de.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w0"><b>sí o no</b></li></ul></div>
+</article>
+<article class="kind flow" id="and" data-words="y and ambos and logica">
+<figure class="live" data-live="nodos:and"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Y"></canvas></figure>
+<div class="what"><h3><a href="#and">Y</a></h3>
+<p>1 si se cumplen las dos condiciones.</p><p class="caption">En los dos círculos a la vez.</p><p class="also">También lo encuentra: and, ambos.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w1"><b>a</b> <span class="start">0</span> La primera condición.</li><li class="w1"><b>b</b> <span class="start">0</span> La segunda condición.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w1"><b>sí o no</b></li></ul></div>
+</article>
+<article class="kind flow" id="or" data-words="o or alguno or logica">
+<figure class="live" data-live="nodos:or"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo O"></canvas></figure>
+<div class="what"><h3><a href="#or">O</a></h3>
+<p>1 si se cumple alguna de las dos condiciones.</p><p class="caption">En cualquiera de los dos círculos.</p><p class="also">También lo encuentra: or, alguno.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w1"><b>a</b> <span class="start">0</span> La primera condición.</li><li class="w1"><b>b</b> <span class="start">0</span> La segunda condición.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w1"><b>sí o no</b></li></ul></div>
+</article>
+<article class="kind flow" id="not" data-words="no not negar contrario not logica">
+<figure class="live" data-live="nodos:not"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo No"></canvas></figure>
+<div class="what"><h3><a href="#not">No</a></h3>
+<p>1 si la condición no se cumple.</p><p class="caption">Todo menos el círculo.</p><p class="also">También lo encuentra: not, negar, contrario.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w1"><b>a</b> <span class="start">0</span> La condición.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w1"><b>sí o no</b></li></ul></div>
+</article>
+<article class="kind flow" id="pick" data-words="elegir por numero switch indice tabla opciones cual pick logica">
+<figure class="live" data-live="nodos:pick"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Elegir por número"></canvas></figure>
+<div class="what"><h3><a href="#pick">Elegir por número</a></h3>
+<p>Con 0 da el primer valor, con 1 el segundo, y así. Si el número se pasa, da el último.</p><p class="caption">El tercio de la imagen dice cuál.</p><p class="also">También lo encuentra: switch, índice, tabla, opciones, cual.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w1"><b>número</b> <span class="start">0</span> El número del valor, desde 0.</li><li class="w0"><b>0</b> <span class="start">0</span> Lo que da con 0.</li><li class="w0"><b>1</b> <span class="start">0</span> Lo que da con 1.</li><li class="w0"><b>2</b> <span class="start">0</span> Lo que da con 2.</li></ul><h4>Ajustes</h4><ul class="pins plain"><li><b>cuántos</b> <span class="start">3</span> Para sumar o sacar.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w0"><b>resultado</b></li></ul></div>
+</article>
+<article class="kind flow" id="list" data-words="lista array arreglo tabla memoria list logica">
+<figure class="live" data-live="nodos:list"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Lista"></canvas></figure>
+<div class="what"><h3><a href="#list">Lista</a></h3>
+<p>Varios números en fila, todos iguales al empezar. Se leen y se cambian por su lugar.</p><p class="caption">Ocho números, todos 0.6.</p><p class="also">También lo encuentra: array, arreglo, tabla, memoria.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w1"><b>valor inicial</b> <span class="start">0</span> El número con el que arranca cada lugar.</li></ul><h4>Ajustes</h4><ul class="pins plain"><li><b>tamaño</b> <span class="start">8</span> Para sumar o sacar.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w0"><b>lista</b></li></ul></div>
+</article>
+<article class="kind flow" id="listRead" data-words="leer de una lista array indice elemento listread logica">
+<figure class="live" data-live="nodos:listRead"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Leer de una lista"></canvas></figure>
+<div class="what"><h3><a href="#listRead">Leer de una lista</a></h3>
+<p>El número que está en un lugar de la lista.</p><p class="caption">Cada columna lee el número de su lugar.</p><p class="also">También lo encuentra: array, índice, elemento.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w0"><b>lista</b> La lista.</li><li class="w1"><b>índice</b> <span class="start">0</span> Qué lugar de la lista, contando desde 0.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w1"><b>valor</b></li></ul></div>
+</article>
+<article class="kind flow" id="listWrite" data-words="escribir en una lista array cambiar guardar elemento listwrite logica">
+<figure class="live" data-live="nodos:listWrite" data-hover><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Escribir en una lista"></canvas><button type="button">Animar</button></figure>
+<div class="what"><h3><a href="#listWrite">Escribir en una lista</a></h3>
+<p>La misma lista, con otro número en un lugar.</p><p class="caption">El lugar va cambiando con el tiempo.</p><p class="also">También lo encuentra: array, cambiar, guardar, elemento.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w0"><b>lista</b> La lista.</li><li class="w1"><b>índice</b> <span class="start">0</span> Qué lugar de la lista, contando desde 0.</li><li class="w1"><b>valor</b> <span class="start">0</span> El número que queda ahí.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w0"><b>lista</b></li></ul></div>
+</article>
+</section>
+<section class="group groups" id="g-groups">
+<h2>Grupos y estructuras</h2>
+<article class="kind groups" id="record" data-words="estructura nueva struct ficha registro datos estado record grupos y estructuras">
+<figure class="live" data-live="nodos:record"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Estructura nueva"></canvas></figure>
+<div class="what"><h3><a href="#record">Estructura nueva</a></h3>
+<p>Arma una estructura: varios valores con nombre que van juntos por un solo cable.</p><p class="caption">Una bolita: lugar, tamaño y color por un solo cable.</p><p class="also">También lo encuentra: struct, ficha, registro, datos, estado.</p></div>
+<div class="parts"><h4>Salidas</h4><ul class="pins row"><li class="w0"><b>estructura</b></li></ul><p>Tiene una entrada por cada campo de la estructura. Está explicado en <a href="tutorial.html#fichas">el tutorial</a>.</p></div>
+</article>
+<article class="kind groups" id="recordRead" data-words="leer estructura struct ficha registro campos separar recordread grupos y estructuras">
+<figure class="live" data-live="nodos:recordRead" data-hover><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Leer estructura"></canvas><button type="button">Animar</button></figure>
+<div class="what"><h3><a href="#recordRead">Leer estructura</a></h3>
+<p>Los valores que lleva una estructura.</p><p class="caption">Los tres valores salen de la estructura y dibujan el círculo.</p><p class="also">También lo encuentra: struct, ficha, registro, campos, separar.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w0"><b>estructura</b> La estructura.</li></ul><h4>Ajustes</h4><ul class="pins plain"><li><b>campos</b> Se tildan los que hagan falta.</li></ul><p>Tiene una salida por cada campo que se elige.</p></div>
+</article>
+<article class="kind groups" id="recordWrite" data-words="cambiar estructura struct ficha registro campos escribir guardar recordwrite grupos y estructuras">
+<figure class="live" data-live="nodos:recordWrite"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Cambiar estructura"></canvas></figure>
+<div class="what"><h3><a href="#recordWrite">Cambiar estructura</a></h3>
+<p>La misma estructura, con otros valores en algunos campos.</p><p class="caption">La segunda es la primera con otro lugar y otro color. El tamaño queda.</p><p class="also">También lo encuentra: struct, ficha, registro, campos, escribir, guardar.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w0"><b>estructura</b> La estructura como estaba.</li></ul><h4>Ajustes</h4><ul class="pins plain"><li><b>campos</b> Se tildan los que hagan falta.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w0"><b>estructura</b></li></ul><p>Tiene una entrada por cada campo que se elige.</p></div>
+</article>
+<article class="kind groups" id="group" data-words="grupo repetir funcion subgrafo group grupos y estructuras">
+<figure class="live" data-live="nodos:group"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Grupo"></canvas></figure>
+<div class="what"><h3><a href="#group">Grupo</a></h3>
+<p>Varios nodos como uno solo. Doble clic para abrirlo. Usado más de una vez, cambia en todos lados a la vez.</p><p class="caption">Un solo grupo, «Brillo», usado tres veces con otro lugar y otro color.</p><p class="also">También lo encuentra: repetir, función, subgrafo.</p></div>
+<div class="parts"><p>Las entradas y las salidas las pone cada grupo. Está explicado en <a href="tutorial.html#grupos">el tutorial</a>.</p></div>
+</article>
+</section>
+<section class="group code" id="g-code">
+<h2>Código</h2>
+<article class="kind code" id="code" data-words="codigo glsl funcion programar escribir shader custom code codigo">
+<figure class="live" data-live="nodos:code" data-hover><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Código"></canvas><button type="button">Animar</button></figure>
+<div class="what"><h3><a href="#code">Código</a></h3>
+<p>GLSL escrito a mano: lo que pide su última función son las entradas, y lo que devuelve, la salida.</p><p class="caption">El código con el que empieza cada nodo nuevo.</p><p class="also">También lo encuentra: glsl, función, programar, escribir, shader, custom.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w2"><b>uv</b> Dónde se lee. Sin cable: el lugar de este píxel, con el centro en 0.5.</li><li class="w1"><b>fuerza</b> <span class="start">0</span> «fuerza» en el código: float.</li></ul><h4>Ajustes</h4><ul class="pins plain"><li><b>nombre</b> el que se ve arriba del nodo.</li><li><b>código</b> se escribe con Editar.</li></ul><h4>Salidas</h4><ul class="pins row"><li class="w3"><b>resultado</b></li></ul><p>Las suyas dependen del código: entran las de su última función y sale lo que devuelve. Está explicado en <a href="tutorial.html#codigo">el tutorial</a>.</p></div>
+</article>
+</section>
+<section class="group output" id="g-output">
+<h2>Salida</h2>
+<article class="kind output" id="entry" data-words="entradas  entry salida">
+<figure class="live" data-live="nodos:entry" data-hover><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Entradas"></canvas><button type="button">Animar</button></figure>
+<div class="what"><h3><a href="#entry">Entradas</a></h3>
+<p>Lo que le llega al grupo.</p><p class="caption">Adentro de un grupo que se repite siete veces: por «vuelta» sale por cuál va.</p></div>
+<div class="parts"><p>Aparece solo adentro de un grupo, con una salida por cada cosa que le entra.</p></div>
+</article>
+<article class="kind output" id="exit" data-words="salidas  exit salida">
+<figure class="live" data-live="nodos:exit"><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Salidas"></canvas></figure>
+<div class="what"><h3><a href="#exit">Salidas</a></h3>
+<p>Lo que da el grupo.</p><p class="caption">Cinco vueltas: «valor» pasa de una a la que sigue, y cada una le suma un ruido más fino.</p></div>
+<div class="parts"><p>Aparece solo adentro de un grupo, con una entrada por cada cosa que da. En uno que se repite tiene además «cortar».</p></div>
+</article>
+<article class="kind output" id="output" data-words="salida  output salida">
+<figure class="live" data-live="nodos:output" data-hover><canvas width="384" height="216" role="img" aria-label="Ejemplo del nodo Salida"></canvas><button type="button">Animar</button></figure>
+<div class="what"><h3><a href="#output">Salida</a></h3>
+<p>El color final de cada píxel. Hay una sola.</p></div>
+<div class="parts"><h4>Entradas</h4><ul class="pins "><li class="w3"><b>color</b> <span class="start"><i class="swatch" style="background:#000000"></i>#000000</span> Lo que se ve en la pantalla.</li></ul></div>
+</article>
+</section>
+<!-- /nodos -->
+</main>
+
+<footer class="band floor">
+  <p>Esta lista sale del catálogo de la app, así que dice lo mismo que ves en el editor.</p>
+  <p>Ñandutí está inspirado en Shadertoy. No es oficial ni está afiliado a Shadertoy, que es de Beautypi (Iñigo Quilez y Pol Jeremias).</p>
+  <p>Desarrollado por <a href="https://github.com/lobinuxsoft">lobinuxsoft</a>. © 2026 Matias Galarza. Todos los derechos reservados: <a href="licencia.txt">no se puede copiar ni usar para entrenar IA</a>. <span lang="en">All rights reserved: <a href="license.txt">not to be copied or used to train AI</a>.</span></p>
+  <p>Si Ñandutí te sirve y querés apoyar el proyecto, podés <a href="https://github.com/sponsors/lobinuxsoft">donar en GitHub Sponsors</a>.</p>
+</footer>
+
+<script type="module" src="live.js"></script>
+<script type="module" src="guide.js"></script>
+</body>
+</html>

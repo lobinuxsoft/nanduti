@@ -1,0 +1,118 @@
+{
+ "passes": [
+  {
+   "kind": "image",
+   "nodes": [
+    {
+     "id": 1,
+     "type": "output",
+     "x": 1120,
+     "y": -35
+    },
+    {
+     "id": 2,
+     "type": "time",
+     "x": 0,
+     "y": -80
+    },
+    {
+     "id": 3,
+     "pins": {
+      "octaves": [
+       2
+      ],
+      "scale": [
+       5
+      ]
+     },
+     "type": "fractalNoise",
+     "x": 280,
+     "y": -293
+    },
+    {
+     "fields": {
+      "mode": "screen"
+     },
+     "id": 4,
+     "type": "uv",
+     "x": 280,
+     "y": 133
+    },
+    {
+     "id": 5,
+     "pins": {
+      "scale": [
+       0.05
+      ]
+     },
+     "type": "mulAdd",
+     "x": 560,
+     "y": -80
+    },
+    {
+     "fields": {
+      "image": "olas.jpg",
+      "wrap": "clamp"
+     },
+     "id": 6,
+     "type": "texture",
+     "x": 840,
+     "y": -155
+    }
+   ],
+   "wires": [
+    {
+     "from": [
+      2,
+      "time"
+     ],
+     "to": [
+      3,
+      "phase"
+     ]
+    },
+    {
+     "from": [
+      3,
+      "color"
+     ],
+     "to": [
+      5,
+      "value"
+     ]
+    },
+    {
+     "from": [
+      4,
+      "uv"
+     ],
+     "to": [
+      5,
+      "offset"
+     ]
+    },
+    {
+     "from": [
+      5,
+      "out"
+     ],
+     "to": [
+      6,
+      "uv"
+     ]
+    },
+    {
+     "from": [
+      6,
+      "rgba"
+     ],
+     "to": [
+      1,
+      "color"
+     ]
+    }
+   ]
+  }
+ ],
+ "version": 1
+}

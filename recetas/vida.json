@@ -1,0 +1,168 @@
+{
+ "common": "float azar(vec2 p) {\n    return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);\n}\n",
+ "passes": [
+  {
+   "buffer": "A",
+   "kind": "buffer",
+   "nodes": [
+    {
+     "id": 1,
+     "type": "output",
+     "x": 560,
+     "y": -35
+    },
+    {
+     "fields": {
+      "filter": "nearest"
+     },
+     "id": 2,
+     "type": "buffer",
+     "x": 0,
+     "y": -170
+    },
+    {
+     "fields": {
+      "code": "// Cada celda mide 8 píxeles y mira a sus ocho vecinas.\nvec4 vida(vec2 fragCoord, sampler2D antes) {\n    ivec2 celda = ivec2(fragCoord) / 8;\n    vec4 yo = texelFetch(antes, celda * 8 + 4, 0);\n    if (yo.w == 0.0) return vec4(step(0.7, azar(vec2(celda))), 0, 0, 1);\n    if (iFrame % 6 != 0) return yo;\n\n    float vecinas = -yo.x;\n    for (int y = -1; y <= 1; y++)\n        for (int x = -1; x <= 1; x++)\n            vecinas += texelFetch(antes, (celda + ivec2(x, y)) * 8 + 4, 0).x;\n\n    bool vive = vecinas == 3.0 || (yo.x == 1.0 && vecinas == 2.0);\n    if (azar(vec2(celda) + iTime) > 0.9995) vive = true;\n    float rastro = max(yo.x, yo.y * 0.9);\n    return vec4(vive ? 1 : 0, rastro, 0, 1);\n}\n",
+      "title": "Vida"
+     },
+     "id": 3,
+     "type": "code",
+     "x": 280,
+     "y": -80
+    }
+   ],
+   "wires": [
+    {
+     "from": [
+      2,
+      "picture"
+     ],
+     "to": [
+      3,
+      "antes"
+     ]
+    },
+    {
+     "from": [
+      3,
+      "out"
+     ],
+     "to": [
+      1,
+      "color"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "image",
+   "nodes": [
+    {
+     "id": 1,
+     "type": "output",
+     "x": 1120,
+     "y": -35
+    },
+    {
+     "fields": {
+      "filter": "nearest"
+     },
+     "id": 2,
+     "type": "buffer",
+     "x": 0,
+     "y": -170
+    },
+    {
+     "id": 3,
+     "type": "split",
+     "x": 280,
+     "y": -95
+    },
+    {
+     "id": 4,
+     "pins": {
+      "a": [
+       0.09,
+       0.067,
+       0.231
+      ],
+      "b": [
+       0.478,
+       0.247,
+       0.471
+      ]
+     },
+     "type": "mix",
+     "x": 560,
+     "y": -80
+    },
+    {
+     "id": 5,
+     "pins": {
+      "b": [
+       1,
+       0.824,
+       0.478
+      ]
+     },
+     "type": "mix",
+     "x": 840,
+     "y": -80
+    }
+   ],
+   "wires": [
+    {
+     "from": [
+      2,
+      "rgba"
+     ],
+     "to": [
+      3,
+      "value"
+     ]
+    },
+    {
+     "from": [
+      3,
+      "y"
+     ],
+     "to": [
+      4,
+      "t"
+     ]
+    },
+    {
+     "from": [
+      4,
+      "out"
+     ],
+     "to": [
+      5,
+      "a"
+     ]
+    },
+    {
+     "from": [
+      3,
+      "x"
+     ],
+     "to": [
+      5,
+      "t"
+     ]
+    },
+    {
+     "from": [
+      5,
+      "out"
+     ],
+     "to": [
+      1,
+      "color"
+     ]
+    }
+   ]
+  }
+ ],
+ "version": 1
+}

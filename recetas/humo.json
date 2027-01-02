@@ -1,0 +1,145 @@
+{
+ "passes": [
+  {
+   "kind": "image",
+   "nodes": [
+    {
+     "id": 1,
+     "type": "output",
+     "x": 1400,
+     "y": -35
+    },
+    {
+     "id": 2,
+     "type": "time",
+     "x": 0,
+     "y": -80
+    },
+    {
+     "fields": {
+      "fractal": "ridged"
+     },
+     "id": 3,
+     "pins": {
+      "distortion": [
+       1.2
+      ],
+      "scale": [
+       2
+      ]
+     },
+     "type": "fractalNoise",
+     "x": 280,
+     "y": -200
+    },
+    {
+     "id": 4,
+     "pins": {
+      "b": [
+       0.5
+      ]
+     },
+     "type": "add",
+     "x": 560,
+     "y": -65
+    },
+    {
+     "id": 5,
+     "type": "rainbow",
+     "x": 840,
+     "y": -173
+    },
+    {
+     "id": 6,
+     "pins": {
+      "b": [
+       3
+      ]
+     },
+     "type": "power",
+     "x": 840,
+     "y": 43
+    },
+    {
+     "id": 7,
+     "type": "multiply",
+     "x": 1120,
+     "y": -65
+    }
+   ],
+   "wires": [
+    {
+     "from": [
+      2,
+      "slow"
+     ],
+     "to": [
+      3,
+      "phase"
+     ]
+    },
+    {
+     "from": [
+      3,
+      "value"
+     ],
+     "to": [
+      4,
+      "a"
+     ]
+    },
+    {
+     "from": [
+      4,
+      "out"
+     ],
+     "to": [
+      5,
+      "phase"
+     ]
+    },
+    {
+     "from": [
+      3,
+      "value"
+     ],
+     "to": [
+      6,
+      "a"
+     ]
+    },
+    {
+     "from": [
+      5,
+      "rgb"
+     ],
+     "to": [
+      7,
+      "a"
+     ]
+    },
+    {
+     "from": [
+      6,
+      "out"
+     ],
+     "to": [
+      7,
+      "b"
+     ]
+    },
+    {
+     "from": [
+      7,
+      "out"
+     ],
+     "to": [
+      1,
+      "color"
+     ]
+    }
+   ]
+  }
+ ],
+ "version": 1
+}

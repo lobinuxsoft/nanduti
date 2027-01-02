@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Tutorial del editor por nodos · Ñandutí</title>
+<meta name="claude:search" content="Tutorial del editor por nodos de Ñandutí: diez fondos animados que se arman de cero con nodos y cables, del primer sol al juego de la vida con buffers y código. Cada receta se ve en vivo, con sus pasos, el grafo y los valores. Al final, los errores, los atajos y cómo ponerlo de fondo.">
+<meta name="description" content="Armá fondos animados con nodos, de cero: colores, movimiento, ruido, imágenes, mouse, teclado, buffers y código. Con cada resultado en vivo.">
+<meta name="tdm-reservation" content="1">
+<meta name="tdm-policy" content="https://lobinuxsoft.github.io/nanduti/license.txt">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="Tutorial del editor por nodos de Ñandutí">
+<meta property="og:description" content="Diez fondos animados para armar de cero, del primer sol a los buffers y el código.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://lobinuxsoft.github.io/nanduti/img/tutorial/caleidoscopio.jpg">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body class="guide">
+
+<header class="guide-top">
+  <nav class="top" aria-label="Páginas">
+    <a class="brand" href="index.html"><img src="img/icon.svg" alt="" width="36" height="36"><span>Ñandutí</span></a>
+    <div class="links">
+      <a href="tutorial.html" aria-current="page">Tutorial</a>
+      <a href="nodos.html">Nodos</a>
+      <a href="index.html#instalar">Instalar</a>
+    </div>
+  </nav>
+  <div class="opening">
+    <div>
+      <h1>Armá tu propio fondo, nodo por nodo</h1>
+      <p class="lead">Diez recetas, de un sol quieto a un juego que se acuerda de cada celda. No hace falta saber programar: el código aparece recién al final, y es opcional.</p>
+      <p class="cta"><a class="button main" href="#empezar">Empezar de cero</a><a class="button" href="nodos.html">Ver los <!-- total -->92<!-- /total --> nodos</a></p>
+    </div>
+    <figure class="live screen" data-live="recetas:caleidoscopio"><canvas width="960" height="540" role="img" aria-label="Un caleidoscopio de vidrios de colores que gira."></canvas><button type="button">Animar</button></figure>
+  </div>
+</header>
+
+<div class="with-index">
+<nav class="index" aria-label="En esta página">
+  <details open>
+    <summary>En esta página</summary>
+    <h2>Para arrancar</h2>
+    <a href="#empezar">El editor en un minuto</a>
+    <a href="#sol">1. Un sol al atardecer</a>
+    <a href="#cables">Qué viaja por los cables</a>
+    <a href="#mar">2. El mar, en movimiento</a>
+    <h2>Para seguir</h2>
+    <a href="#humo">3. Humo: el azar</a>
+    <a href="#caleidoscopio">4. Caleidoscopio: doblar el espacio</a>
+    <a href="#agua">5. Una imagen tuya</a>
+    <a href="#linterna">6. Mouse y teclado</a>
+    <h2>Para ir a fondo</h2>
+    <a href="#estela">7. Estela: los buffers</a>
+    <a href="#codigo">8. Rayos: el nodo de código</a>
+    <a href="#vida">9. El juego de la vida</a>
+    <a href="#grupos">10. Una ronda de luces: grupos y vueltas</a>
+    <a href="#fichas">Decidir, y llevar varios valores juntos</a>
+    <h2>Para consultar</h2>
+    <a href="#fondo">Guardar y ponerlo de fondo</a>
+    <a href="#exportar">Llevarte el código</a>
+    <a href="#copia">Abrir los ejemplos</a>
+    <a href="#errores">Si aparece un error</a>
+    <a href="#notas">Notas en el lienzo</a>
+    <a href="#atajos">Gestos y atajos</a>
+    <a href="#rendimiento">Que ande liviano</a>
+    <a href="#limites">Lo que todavía no hace</a>
+  </details>
+</nav>
+
+<main>
+
+<section id="empezar">
+  <h2>El editor en un minuto</h2>
+  <p>Un shader es una pregunta que la placa de video contesta para cada píxel, en cada cuadro: <b>¿de qué color soy?</b> Acá la respuesta se arma con cajitas. Cada nodo hace una cosa sola, los cables llevan el resultado de uno a otro, y lo que llega a <b>Salida</b> es lo que se ve.</p>
+  <p>Abrí la app y tocá <b>Crear un shader</b>. Ya hay uno puesto: ruido que se mueve entre dos colores. Antes de armar nada, tocalo.</p>
+  <video class="clip" data-clip="tocar" width="1200" height="720" aria-label="En el editor se arrastra un número para los costados, se cambia el color y se mueve el lienzo. La vista previa cambia al mismo tiempo."></video>
+  <ol class="steps">
+    <li><b>Arrastrá un número para los costados.</b> Por ejemplo, la <i>escala</i> del Ruido fractal. La vista previa cambia mientras lo movés. Con Mayús va más despacio, y con un clic lo escribís.</li>
+    <li><b>Tocá un color.</b> En Mezclar, el cuadradito de <i>a</i> o el de <i>b</i>. En la ventana que se abre, el botón <b>+</b> te deja escribir el código, como <code>#ff8a63</code>.</li>
+    <li><b>Movete por el lienzo.</b> Arrastrá el fondo para ir de un lado a otro y usá la rueda para acercarte. Si te perdés, <b>Ver todo</b>.</li>
+  </ol>
+  <p>No se rompe nada: <kbd>Ctrl</kbd> + <kbd>Z</kbd> deshace hasta 200 pasos, y lo que estás armando se conserva aunque cierres la app sin guardar.</p>
+  <figure class="graph"><a href="img/tutorial/editor.webp"><img src="img/tutorial/editor.webp" width="1200" height="720" loading="lazy" alt="El editor: arriba, las pasadas y las herramientas; en el medio, los nodos con sus cables; a la derecha, la vista previa, el nombre, el autor y los botones para guardar."></a>
+  <figcaption>Arriba, la pasada en la que estás y las herramientas. A la derecha, la vista previa, el nombre, el autor y los botones para guardar.</figcaption></figure>
+</section>
+
+<section class="recipe" id="sol">
+  <h2>1. Un sol al atardecer</h2>
+  <p class="lead">Un cielo que cambia de color y un círculo encima. Cuatro nodos y la Salida.</p>
+  <figure class="live screen" data-live="recetas:sol"><canvas width="960" height="540" role="img" aria-label="Un cielo que va del naranja al violeta, con un sol amarillo en el centro."></canvas></figure>
+  <video class="clip" data-clip="sol" width="1200" height="720" aria-label="Se arma el sol en la app: se borra lo que había, se agregan los nodos buscándolos por nombre, se conectan y se eligen los colores."></video>
+  <h3>El cielo</h3>
+  <ol class="steps">
+    <li><b>Dejá el lienzo vacío.</b> Hacé clic en el fondo, <kbd>Ctrl</kbd> + <kbd>A</kbd> y <kbd>Supr</kbd>. Queda solo la Salida, que no se puede borrar.</li>
+    <li><b>Agregá un UV.</b> Clic derecho donde lo quieras, escribí <kbd>uv</kbd> y Enter. En <i>modo</i> elegí <b>De 0 a 1</b>. Ahora <i>u</i> vale 0 a la izquierda y 1 a la derecha; <i>v</i>, 0 abajo y 1 arriba.</li>
+    <li><b>Agregá un Mezclar</b> y arrastrá un cable de <i>v</i> a <i>mezcla</i>. No hace falta embocarle al puntito: alcanza con soltar sobre el renglón.</li>
+    <li><b>Elegí los dos colores.</b> En <i>a</i>, <code>#ff8a63</code>: es lo que se ve donde la mezcla vale 0, abajo. En <i>b</i>, <code>#3a1a5c</code>, arriba. Conectá <i>resultado</i> a la Salida y tenés un cielo.</li>
+  </ol>
+  <h3>El sol</h3>
+  <ol class="steps">
+    <li><b>Agregá otro Mezclar</b> entre el cielo y la Salida: el cielo entra en <i>a</i>, y en <i>b</i> va el amarillo, <code>#ffd27a</code>.</li>
+    <li><b>Arrastrá un cable desde <i>mezcla</i> y soltalo en el vacío.</b> Se abre la búsqueda y muestra solo nodos que sirven ahí. Escribí <kbd>circulo</kbd>, sin acento también lo encuentra, y Enter: aparece ya conectado.</li>
+    <li>En el Círculo, <i>radio</i> <b>0.2</b> y <i>suavidad</i> <b>0.01</b>.</li>
+  </ol>
+  <figure class="graph"><a href="img/tutorial/sol.webp"><img src="img/tutorial/sol.webp" width="1120" height="402" loading="lazy" alt="El grafo del sol: UV va a un Mezclar, que con el Círculo va a otro Mezclar y a la Salida."></a></figure>
+  <details class="wires"><summary>Nodos y cables, uno por uno</summary><!-- receta sol --><ul class="wiring"><li class="input"><b class="name">UV</b> modo <b>De 0 a 1</b></li><li class="math"><b class="name">Mezclar 1</b> a <b><i class="swatch" style="background:#ff8a63"></i>#ff8a63</b> · b <b><i class="swatch" style="background:#3a1a5c"></i>#3a1a5c</b> · mezcla ← UV, <i>v</i></li><li class="shape"><b class="name">Círculo</b> radio <b>0.2</b> · suavidad <b>0.01</b></li><li class="math"><b class="name">Mezclar 2</b> a ← Mezclar 1 · b <b><i class="swatch" style="background:#ffd27a"></i>#ffd27a</b> · mezcla ← Círculo</li><li class="output"><b class="name">Salida</b> color ← Mezclar 2</li></ul><!-- /receta sol --></details>
+  <div class="idea"><h3>Lo que te llevás: las máscaras</h3>
+  <p>El Círculo no dibuja un sol. Da un número por píxel: 1 adentro y 0 afuera. Mezclar usa ese número para elegir entre dos colores. Casi todo se arma así: un número entre 0 y 1 que dice dónde, y un Mezclar que dice qué.</p></div>
+  <div class="try"><h3>Probá cambiar</h3><ul>
+    <li>La <i>suavidad</i> del Círculo a 0.2: el sol se vuelve un resplandor.</li>
+    <li>El Círculo por un <a href="nodos.html#polygon">Polígono</a> o un <a href="nodos.html#ring">Anillo</a>.</li>
+    <li>Un <a href="nodos.html#power">Potencia</a> entre <i>v</i> y <i>mezcla</i>: el naranja ocupa más cielo.</li>
+  </ul></div>
+</section>
+
+<section id="cables">
+  <h2>Qué viaja por los cables</h2>
+  <p>Números. Un cable lleva de uno a cuatro, y el color del puntito dice cuántos espera o entrega cada uno:</p>
+  <ul class="pins legend">
+    <li class="w1"><b>Uno:</b> una máscara, un tiempo, un radio.</li>
+    <li class="w2"><b>Dos:</b> un lugar, a lo ancho y a lo alto.</li>
+    <li class="w3"><b>Tres:</b> un color (rojo, verde y azul) o una dirección.</li>
+    <li class="w4"><b>Cuatro:</b> un color con su alfa, o cuatro datos de un buffer.</li>
+    <li class="w0"><b>Los que vengan:</b> hace la cuenta con cada número por separado.</li>
+    <li class="picture"><b>Una imagen entera,</b> para leerla donde quieras: con <i>Leer píxel</i>, <i>Leer imagen</i> o un nodo de código.</li>
+    <li class="w0"><b>Una estructura o una lista:</b> varios valores en un solo cable. Están <a href="#fichas">más abajo</a>.</li>
+  </ul>
+  <p>Salvo los dos últimos, que solo entran en su igual, <b>cualquier salida entra en cualquier entrada</b>. Un número conectado a un color sirve para los tres, así que da un gris, y multiplicar un color por un número lo aclara o lo oscurece entero. Un color conectado donde va un número usa el primero, el rojo.</p>
+  <ul class="facts">
+    <li><b>Una entrada recibe un solo cable.</b> Si le conectás otro, reemplaza al anterior. De una salida pueden salir todos los que quieras.</li>
+    <li><b>Una entrada sin cable usa el valor que tiene al lado.</b> Las que se llaman <i>coordenada</i> no muestran valor: usan el lugar del píxel.</li>
+    <li><b>Para sacar un cable,</b> agarralo de la entrada y soltalo en el vacío. Si lo soltás en otra entrada, se muda.</li>
+  </ul>
+</section>
+
+<section class="recipe" id="mar">
+  <h2>2. El mar, en movimiento</h2>
+  <p class="lead">Seguí con el mismo grafo. Entra el nodo Tiempo, y con él todo lo que se mueve.</p>
+  <figure class="live screen" data-live="recetas:mar"><canvas width="960" height="540" role="img" aria-label="El mismo cielo con un mar celeste de olas que avanzan, y el sol que sube y baja detrás."></canvas><button type="button">Animar</button></figure>
+  <h3>Las olas</h3>
+  <ol class="steps">
+    <li><b>Hacé una onda.</b> Un <b>Multiplicar y sumar</b> con <i>u</i> del UV en <i>valor</i>, <i>escala</i> <b>25</b> y los <i>segundos</i> de un <b>Tiempo</b> en <i>suma</i>. De ahí a un <b>Seno</b>. La escala dice cuántas olas entran, y el tiempo las corre.</li>
+    <li><b>Ponele la altura.</b> El Seno da entre −1 y 1, demasiado. Otro <b>Multiplicar y sumar</b>, con <i>escala</i> <b>0.015</b> y <i>suma</i> <b>0.35</b>, lo deja como una línea ondulada a un tercio de la pantalla.</li>
+    <li><b>Pintá lo que queda abajo.</b> Un <b>Escalón</b> con <i>v</i> en <i>borde</i> y la altura en <i>valor</i> da 1 donde el píxel está debajo de la ola. Va a la <i>mezcla</i> de un tercer <b>Mezclar</b>, con la escena en <i>a</i> y <code>#15b4bd</code> en <i>b</i>.</li>
+  </ol>
+  <h3>El sol que baja</h3>
+  <ol class="steps">
+    <li><b>Un vaivén:</b> <i>seno</i> del Tiempo a un <b>Multiplicar y sumar</b> con <i>escala</i> <b>0.08</b> y <i>suma</i> <b>0.03</b>.</li>
+    <li><b>Convertilo en un movimiento a lo alto:</b> conectalo a la <i>y</i> de un <b>Armar vector</b>, y ese vector al <i>mover</i> de un <b>Mosaico</b>.</li>
+    <li>La <i>coordenada</i> del Mosaico, a la del Círculo.</li>
+  </ol>
+  <figure class="graph"><a href="img/tutorial/mar.webp"><img src="img/tutorial/mar.webp" width="2240" height="588" loading="lazy" alt="El grafo del mar completo, con catorce nodos."></a><figcaption>Cuando el grafo se enreda, <b>Ordenar</b> lo acomoda en columnas. Tocá la imagen para verla grande.</figcaption></figure>
+  <details class="wires"><summary>Nodos y cables, uno por uno</summary><!-- receta mar --><ul class="wiring"><li class="input"><b class="name">Tiempo</b> queda como viene</li><li class="math"><b class="name">Multiplicar y sumar 1</b> valor ← Tiempo, <i>seno</i> · escala <b>0.08</b> · suma <b>0.03</b></li><li class="input"><b class="name">UV</b> modo <b>De 0 a 1</b></li><li class="vector"><b class="name">Armar vector</b> y ← Multiplicar y sumar 1</li><li class="math"><b class="name">Multiplicar y sumar 2</b> valor ← UV, <i>u</i> · escala <b>25</b> · suma ← Tiempo, <i>segundos</i></li><li class="coordinates"><b class="name">Mosaico</b> mover ← Armar vector</li><li class="math"><b class="name">Seno</b> valor ← Multiplicar y sumar 2</li><li class="math"><b class="name">Mezclar 1</b> a <b><i class="swatch" style="background:#ff8a63"></i>#ff8a63</b> · b <b><i class="swatch" style="background:#3a1a5c"></i>#3a1a5c</b> · mezcla ← UV, <i>v</i></li><li class="shape"><b class="name">Círculo</b> coordenada ← Mosaico, <i>coordenada</i> · radio <b>0.2</b> · suavidad <b>0.01</b></li><li class="math"><b class="name">Multiplicar y sumar 3</b> valor ← Seno · escala <b>0.015</b> · suma <b>0.35</b></li><li class="math"><b class="name">Mezclar 2</b> a ← Mezclar 1 · b <b><i class="swatch" style="background:#ffd27a"></i>#ffd27a</b> · mezcla ← Círculo</li><li class="math"><b class="name">Escalón</b> borde ← UV, <i>v</i> · valor ← Multiplicar y sumar 3</li><li class="math"><b class="name">Mezclar 3</b> a ← Mezclar 2 · b <b><i class="swatch" style="background:#15b4bd"></i>#15b4bd</b> · mezcla ← Escalón</li><li class="output"><b class="name">Salida</b> color ← Mezclar 3</li></ul><!-- /receta mar --></details>
+  <div class="idea"><h3>Lo que te llevás: se mueve la coordenada, no la forma</h3>
+  <p>El Círculo siempre se dibuja en el centro de la coordenada que le llega. Para moverlo, girarlo o repetirlo, cambiás la coordenada antes. Por eso va al revés: si le sumás a lo alto, el sol baja.</p></div>
+  <div class="try"><h3>Probá cambiar</h3><ul>
+    <li><i>segundos</i> por <i>lento (÷10)</i>: el mar se calma.</li>
+    <li>Sumale a la ola otro Seno, con otra escala, usando <a href="nodos.html#add">Sumar</a>: deja de ser pareja.</li>
+    <li>Para mover algo parejo, sin vaivén, <a href="nodos.html#panner">Desplazar</a> ya trae el tiempo adentro. Para girar, <a href="nodos.html#rotator">Rotar</a> con el tiempo en <i>vueltas</i>.</li>
+  </ul></div>
+</section>
+
+<section class="recipe" id="humo">
+  <h2>3. Humo: el azar</h2>
+  <p class="lead">Nubes, agua, fuego, mármol y madera salen del mismo nodo: Ruido fractal.</p>
+  <figure class="live screen" data-live="recetas:humo"><canvas width="960" height="540" role="img" aria-label="Humo de colores que se enrosca despacio."></canvas><button type="button">Animar</button></figure>
+  <ol class="steps">
+    <li><b>Un Ruido fractal</b> con <i>tipo</i> <b>Con crestas</b>, <i>escala</i> <b>2</b> y <i>distorsión</i> <b>1.2</b>. La distorsión lo deforma con su propio ruido, y ahí aparece el humo.</li>
+    <li><b>Que cambie sin correrse:</b> <i>lento (÷10)</i> de un <b>Tiempo</b> a la <i>fase</i>.</li>
+    <li><b>Que el valor elija el color:</b> <i>valor</i> a un <b>Sumar</b> con <i>b</i> en <b>0.5</b>, y de ahí a la <i>fase</i> de un <b>Arcoíris</b>. Ese 0.5 corre la paleta: cambialo hasta que te guste.</li>
+    <li><b>Que lo oscuro sea bien oscuro:</b> <i>valor</i> también a un <b>Potencia</b> con <i>exponente</i> <b>3</b>, y los dos a un <b>Multiplicar</b>.</li>
+  </ol>
+  <figure class="graph"><a href="img/tutorial/humo.webp"><img src="img/tutorial/humo.webp" width="1680" height="456" loading="lazy" alt="El grafo del humo: Tiempo, Ruido fractal, Sumar, Arcoíris, Potencia, Multiplicar y Salida."></a></figure>
+  <details class="wires"><summary>Nodos y cables, uno por uno</summary><!-- receta humo --><ul class="wiring"><li class="input"><b class="name">Tiempo</b> queda como viene</li><li class="noise"><b class="name">Ruido fractal</b> tipo <b>Con crestas</b> · escala <b>2</b> · distorsión <b>1.2</b> · fase ← Tiempo, <i>lento (÷10)</i></li><li class="math"><b class="name">Sumar</b> a ← Ruido fractal, <i>valor</i> · b <b>0.5</b></li><li class="color"><b class="name">Arcoíris</b> fase ← Sumar</li><li class="math"><b class="name">Potencia</b> base ← Ruido fractal, <i>valor</i> · exponente <b>3</b></li><li class="math"><b class="name">Multiplicar</b> a ← Arcoíris, <i>color</i> · b ← Potencia</li><li class="output"><b class="name">Salida</b> color ← Multiplicar</li></ul><!-- /receta humo --></details>
+  <div class="idea"><h3>Los tres ruidos</h3>
+  <p><a href="nodos.html#fractalNoise">Ruido fractal</a> es azar suave, en capas. <i>Base</i> cambia el grano (Perlin, Simplex o Valor) y <i>tipo</i>, el carácter: Suave para nubes, Turbulento para fuego, Con crestas para humo y rayos. <a href="nodos.html#voronoi">Voronoi</a> hace celdas: piedras, burbujas, vitrales. <a href="nodos.html#whiteNoise">Ruido blanco</a> da un valor suelto por celda: grano, estrellas, luces que titilan.</p></div>
+  <div class="try"><h3>Probá cambiar</h3><ul>
+    <li><i>octavas</i> de 1 a 8: suman detalle, y cada una le cuesta un poco más a la placa.</li>
+    <li>La salida <i>color</i> del ruido, directo a la Salida: son tres ruidos distintos a la vez.</li>
+    <li><i>repetición</i> 4 y 4: el dibujo se repite sin que se note el corte. Anda con Perlin y Valor.</li>
+  </ul></div>
+</section>
+
+<section class="recipe" id="caleidoscopio">
+  <h2>4. Caleidoscopio: doblar el espacio</h2>
+  <p class="lead">Un Voronoi cualquiera, visto con una coordenada girada, partida en ocho y espejada.</p>
+  <figure class="live screen" data-live="recetas:caleidoscopio"><canvas width="960" height="540" role="img" aria-label="Vidrios de colores en ocho gajos espejados que giran."></canvas><button type="button">Animar</button></figure>
+  <ol class="steps">
+    <li><b>Girá:</b> un <b>Rotar</b> con el <i>lento (÷10)</i> de un <b>Tiempo</b> en <i>vueltas</i>.</li>
+    <li><b>Pasá a radio y ángulo:</b> la <i>coordenada</i> del Rotar a un <b>Coordenadas polares</b>, con <i>escala del ángulo</i> <b>8</b>. El ángulo ahora va de 0 a 8 en una vuelta.</li>
+    <li><b>Partilo en gajos:</b> <i>ángulo</i> a un <b>Parte decimal</b>. Se queda con lo de después de la coma, así que en cada gajo vuelve a empezar de 0.</li>
+    <li><b>Espejalo:</b> un <b>Multiplicar y sumar</b> con <i>escala</i> <b>2</b> y <i>suma</i> <b>-1</b>, y un <b>Absoluto</b>. Baja de 1 a 0 y vuelve a subir: los bordes de los gajos coinciden.</li>
+    <li><b>Rearmá la coordenada:</b> un <b>Armar vector</b> con el <i>radio</i> en <i>x</i> y el espejo en <i>y</i>.</li>
+    <li><b>Dibujá con ella:</b> un <b>Voronoi</b> con <i>escala</i> <b>4</b> y los <i>segundos</i> en <i>fase</i>. La salida <i>celda</i> a un <b>Arcoíris</b>; <i>borde</i>, a un <b>Rampa suave</b> con <i>hasta</i> <b>0.08</b>, que dibuja el plomo. Los dos, a un <b>Multiplicar</b>.</li>
+  </ol>
+  <figure class="graph"><a href="img/tutorial/caleidoscopio.webp"><img src="img/tutorial/caleidoscopio.webp" width="2624" height="388" loading="lazy" alt="El grafo del caleidoscopio, en una fila larga de Tiempo a Salida."></a></figure>
+  <details class="wires"><summary>Nodos y cables, uno por uno</summary><!-- receta caleidoscopio --><ul class="wiring"><li class="input"><b class="name">Tiempo</b> queda como viene</li><li class="coordinates"><b class="name">Rotar</b> vueltas ← Tiempo, <i>lento (÷10)</i></li><li class="coordinates"><b class="name">Coordenadas polares</b> coordenada ← Rotar, <i>coordenada</i> · escala del ángulo <b>8</b></li><li class="math"><b class="name">Parte decimal</b> valor ← Coordenadas polares, <i>ángulo</i></li><li class="math"><b class="name">Multiplicar y sumar</b> valor ← Parte decimal · escala <b>2</b> · suma <b>−1</b></li><li class="math"><b class="name">Absoluto</b> valor ← Multiplicar y sumar</li><li class="vector"><b class="name">Armar vector</b> x ← Coordenadas polares, <i>radio</i> · y ← Absoluto</li><li class="noise"><b class="name">Voronoi</b> coordenada ← Armar vector · escala <b>4</b> · fase ← Tiempo, <i>segundos</i></li><li class="color"><b class="name">Arcoíris</b> fase ← Voronoi, <i>celda</i></li><li class="math"><b class="name">Rampa suave</b> hasta <b>0.08</b> · valor ← Voronoi, <i>borde</i></li><li class="math"><b class="name">Multiplicar</b> a ← Arcoíris, <i>color</i> · b ← Rampa suave</li><li class="output"><b class="name">Salida</b> color ← Multiplicar</li></ul><!-- /receta caleidoscopio --></details>
+  <div class="try"><h3>Probá cambiar</h3><ul>
+    <li>El 8 por 5, o por 24.</li>
+    <li>Un <a href="nodos.html#twirl">Remolino</a> entre Rotar y Coordenadas polares: los gajos se curvan. <a href="nodos.html#radialShear">Cizalla radial</a> y <a href="nodos.html#spherize">Esferizar</a> deforman de otra manera.</li>
+    <li>Las <i>celdas</i> del Voronoi en Rombos o en Cuadradas.</li>
+    <li>Un <a href="nodos.html#fract">Parte decimal</a> después de un <a href="nodos.html#tiling">Mosaico</a> repite cualquier cosa en una grilla.</li>
+  </ul></div>
+</section>
+
+<section class="recipe" id="agua">
+  <h2>5. Una imagen tuya</h2>
+  <p class="lead">Una foto o un dibujo, mirado a través del agua.</p>
+  <figure class="live screen" data-live="recetas:agua"><canvas width="960" height="540" role="img" aria-label="Una imagen de olas de colores que se ondula como bajo el agua."></canvas><button type="button">Animar</button></figure>
+  <ol class="steps">
+    <li><b>Un Textura.</b> En <i>imagen</i>, <b>Elegir…</b> y buscá un PNG o un JPEG. Conectala a la Salida: sin nada en <i>coordenada</i>, cubre la pantalla sin estirarse.</li>
+    <li><b>Hacé el temblor:</b> un <b>Ruido fractal</b> con <i>escala</i> <b>5</b>, <i>octavas</i> <b>2</b> y los <i>segundos</i> del Tiempo en <i>fase</i>.</li>
+    <li><b>Sumáselo a la coordenada:</b> un <b>Multiplicar y sumar</b> con el <i>color</i> del ruido en <i>valor</i>, <i>escala</i> <b>0.05</b>, y un <b>UV</b> en <i>De 0 a 1</i> en <i>suma</i>. El resultado, a la <i>coordenada</i> de la Textura.</li>
+    <li>En <i>bordes</i>, <b>Estirar</b>, para que no aparezca el lado opuesto.</li>
+  </ol>
+  <figure class="graph"><a href="img/tutorial/agua.webp"><img src="img/tutorial/agua.webp" width="1400" height="642" loading="lazy" alt="El grafo del agua: Tiempo, Ruido fractal, UV, Multiplicar y sumar, Textura y Salida."></a></figure>
+  <details class="wires"><summary>Nodos y cables, uno por uno</summary><!-- receta agua --><ul class="wiring"><li class="input"><b class="name">Tiempo</b> queda como viene</li><li class="noise"><b class="name">Ruido fractal</b> escala <b>5</b> · octavas <b>2</b> · fase ← Tiempo, <i>segundos</i></li><li class="input"><b class="name">UV</b> modo <b>De 0 a 1</b></li><li class="math"><b class="name">Multiplicar y sumar</b> valor ← Ruido fractal, <i>color</i> · escala <b>0.05</b> · suma ← UV, <i>coordenada</i></li><li class="input"><b class="name">Textura</b> imagen <b>tu imagen</b> · bordes <b>Estirar</b> · coordenada ← Multiplicar y sumar</li><li class="output"><b class="name">Salida</b> color ← Textura, <i>color</i></li></ul><!-- /receta agua --></details>
+  <div class="idea"><h3>Una coordenada propia estira la imagen</h3>
+  <p>Con un cable en <i>coordenada</i>, la Textura va de 0 a 1 en toda la pantalla, tenga la proporción que tenga. Si tu imagen no es apaisada como el monitor, se deforma: usá una de la misma proporción.</p></div>
+  <div class="try"><h3>Probá cambiar</h3><ul>
+    <li>Un <a href="nodos.html#desaturate">Desaturar</a> o un <a href="nodos.html#blend">Fusionar colores</a> después de la imagen, como las capas de un editor de fotos.</li>
+    <li>Un <a href="nodos.html#luminance">Luminancia</a> y un Mezclar: la imagen, en dos colores tuyos.</li>
+  </ul></div>
+</section>
+
+<section class="recipe" id="linterna">
+  <h2>6. Mouse y teclado</h2>
+  <p class="lead">Una linterna sobre un muro de piedra. Arrastrá sobre la imagen, y con Espacio cambiás la luz.</p>
+  <figure class="live screen" data-live="recetas:linterna" data-hands><canvas width="960" height="540" tabindex="0" role="img" aria-label="Un muro de piedra a oscuras con una luz redonda. Arrastrando se mueve la luz, y Espacio le cambia el color."></canvas><button type="button">Animar</button></figure>
+  <ol class="steps">
+    <li><b>El muro:</b> un <b>Voronoi</b> con <i>escala</i> <b>7</b>, y su <i>borde</i> a un <b>Rampa suave</b> con <i>hasta</i> <b>0.15</b>.</li>
+    <li><b>La luz:</b> un <b>Distancia</b> con la <i>posición</i> de un <b>Mouse</b> en <i>b</i>. En <i>a</i> no hace falta nada: es el píxel. Va a otro <b>Rampa suave</b> al revés, <i>desde</i> <b>0.45</b> <i>hasta</i> <b>0</b>, que da 1 cerca del mouse y se apaga lejos.</li>
+    <li><b>El interruptor:</b> un <b>Teclado</b> en Espacio. Su salida <i>alternada</i> cambia cada vez que apretás. Va a la <i>mezcla</i> de un <b>Mezclar</b> entre <code>#ffd27a</code> y <code>#15b4bd</code>.</li>
+    <li><b>Juntalo:</b> <b>Multiplicar</b> luz por color, y otro <b>Multiplicar</b> por el muro.</li>
+  </ol>
+  <figure class="graph"><a href="img/tutorial/linterna.webp"><img src="img/tutorial/linterna.webp" width="1680" height="828" loading="lazy" alt="El grafo de la linterna, con Mouse, Teclado y Voronoi a la izquierda."></a></figure>
+  <details class="wires"><summary>Nodos y cables, uno por uno</summary><!-- receta linterna --><ul class="wiring"><li class="input"><b class="name">Mouse</b> queda como viene</li><li class="vector"><b class="name">Distancia</b> b ← Mouse, <i>posición</i></li><li class="input"><b class="name">Teclado</b> queda como viene</li><li class="math"><b class="name">Rampa suave 1</b> desde <b>0.45</b> · hasta <b>0</b> · valor ← Distancia</li><li class="math"><b class="name">Mezclar</b> a <b><i class="swatch" style="background:#ffd27a"></i>#ffd27a</b> · b <b><i class="swatch" style="background:#15b4bd"></i>#15b4bd</b> · mezcla ← Teclado, <i>alternada</i></li><li class="noise"><b class="name">Voronoi</b> escala <b>7</b></li><li class="math"><b class="name">Multiplicar 1</b> a ← Rampa suave 1 · b ← Mezclar</li><li class="math"><b class="name">Rampa suave 2</b> hasta <b>0.15</b> · valor ← Voronoi, <i>borde</i></li><li class="math"><b class="name">Multiplicar 2</b> a ← Multiplicar 1 · b ← Rampa suave 2</li><li class="output"><b class="name">Salida</b> color ← Multiplicar 2</li></ul><!-- /receta linterna --></details>
+  <div class="idea"><h3>De fondo también andan</h3>
+  <p>El mouse, mientras apretás en un lugar vacío del escritorio. Los íconos, el menú y la selección siguen como siempre. El teclado se lo das con <b>doble clic</b> en un lugar vacío, y con <b>Esc</b>, o usando otra cosa, vuelve al escritorio. En la configuración del fondo de Plasma, con clic derecho en el escritorio (en Windows, en la app, en <b>En tu escritorio</b>), podés hacer que la luz siga siempre al puntero, o que el mouse no le llegue. Hasta que alguien lo toca, el mouse está en el centro: armá algo que también se vea bien solo.</p></div>
+  <div class="try"><h3>Las otras salidas</h3><ul>
+    <li>Mouse, <i>apretado</i>: 1 mientras tenés el botón abajo.</li>
+    <li>Teclado, <i>apretada</i>: 1 mientras la tecla está abajo. <i>recién apretada</i>: 1 en un solo cuadro, para contar o disparar algo.</li>
+  </ul></div>
+</section>
+
+<section class="recipe" id="estela">
+  <h2>7. Estela: los buffers</h2>
+  <p class="lead">Hasta acá, cada cuadro empezaba de cero. Un buffer es una imagen que se acuerda.</p>
+  <figure class="live screen" data-live="recetas:estela"><canvas width="960" height="540" role="img" aria-label="Un punto de luz que da vueltas y deja una estela de colores que se agranda y se apaga."></canvas><button type="button">Animar</button></figure>
+  <video class="clip" data-clip="buffer" width="1200" height="720" aria-label="Se abre el Buffer A de la estela y se cambia el número que multiplica al dibujo anterior: con 0.9 la estela queda corta y con 0.997 dura mucho más."></video>
+  <h3>En el Buffer A</h3>
+  <ol class="steps">
+    <li><b>Tocá + Buffer,</b> arriba del lienzo. Se abre su propio lienzo, con su propia Salida. Lo que le conectes no se ve en la pantalla: queda guardado.</li>
+    <li><b>Un punto que da vueltas:</b> <i>seno</i> de un <b>Tiempo</b> a un <b>Multiplicar y sumar</b> de <b>0.5</b> y <b>0.5</b>; <i>coseno</i>, a otro de <b>0.3</b> y <b>0.5</b>. Los dos a un <b>Armar vector</b>, en <i>x</i> y en <i>y</i>, y ese lugar a la <i>b</i> de un <b>Distancia</b>. Un <b>Rampa suave</b> <i>desde</i> <b>0.06</b> <i>hasta</i> <b>0.02</b> lo vuelve un punto.</li>
+    <li><b>Dale color:</b> <b>Multiplicar</b> por un <b>Arcoíris</b> con el tiempo <i>lento</i> en <i>fase</i>.</li>
+    <li><b>Leé lo que había:</b> un nodo <b>Buffer</b>, en <i>Buffer A</i>. Como estás en el Buffer A, te da su cuadro anterior. Un <b>Multiplicar</b> por <b>0.985</b> lo apaga de a poco.</li>
+    <li><b>Quedate con lo más claro:</b> un <b>Máximo</b> entre el punto nuevo y lo anterior, a la Salida.</li>
+    <li><b>Que la estela se abra:</b> un <b>UV</b> en <i>De 0 a 1</i> a un <b>Mosaico</b> con <i>veces</i> <b>0.99 y 0.99</b> y <i>mover</i> <b>0.005 y 0.005</b>, y de ahí a la <i>coordenada</i> del Buffer. Cada cuadro se lee apenas más grande que el anterior.</li>
+  </ol>
+  <h3>En Image</h3>
+  <ol class="steps"><li>Volvé a la solapa <b>Image</b>, agregá un <b>Buffer</b> y conectalo a la Salida. Image es lo único que se ve.</li></ol>
+  <figure class="graph"><a href="img/tutorial/estela.webp"><img src="img/tutorial/estela.webp" width="2240" height="798" loading="lazy" alt="El lienzo del Buffer A, con el nodo Buffer que se lee a sí mismo."></a></figure>
+  <details class="wires"><summary>Nodos y cables, uno por uno</summary><!-- receta estela --><h4>Buffer A</h4><ul class="wiring"><li class="input"><b class="name">Tiempo</b> queda como viene</li><li class="math"><b class="name">Multiplicar y sumar 1</b> valor ← Tiempo, <i>seno</i> · escala <b>0.5</b> · suma <b>0.5</b></li><li class="math"><b class="name">Multiplicar y sumar 2</b> valor ← Tiempo, <i>coseno</i> · escala <b>0.3</b> · suma <b>0.5</b></li><li class="vector"><b class="name">Armar vector</b> x ← Multiplicar y sumar 1 · y ← Multiplicar y sumar 2</li><li class="input"><b class="name">UV</b> modo <b>De 0 a 1</b></li><li class="vector"><b class="name">Distancia</b> b ← Armar vector</li><li class="coordinates"><b class="name">Mosaico</b> coordenada ← UV, <i>coordenada</i> · veces <b>0.99 y 0.99</b> · mover <b>0.005 y 0.005</b></li><li class="math"><b class="name">Rampa suave</b> desde <b>0.06</b> · hasta <b>0.02</b> · valor ← Distancia</li><li class="color"><b class="name">Arcoíris</b> fase ← Tiempo, <i>lento (÷10)</i></li><li class="input"><b class="name">Buffer A</b> coordenada ← Mosaico, <i>coordenada</i></li><li class="math"><b class="name">Multiplicar 1</b> a ← Rampa suave · b ← Arcoíris, <i>color</i></li><li class="math"><b class="name">Multiplicar 2</b> a ← Buffer A, <i>color</i> · b <b>0.985</b></li><li class="math"><b class="name">Máximo</b> a ← Multiplicar 1 · b ← Multiplicar 2</li><li class="output"><b class="name">Salida</b> color ← Máximo</li></ul><h4>Image</h4><ul class="wiring"><li class="input"><b class="name">Buffer A</b> queda como viene</li><li class="output"><b class="name">Salida</b> color ← Buffer A, <i>color</i></li></ul><!-- /receta estela --></details>
+  <div class="idea"><h3>Cómo se portan los buffers</h3>
+  <ul class="facts">
+    <li>Hay hasta cuatro, A a D, y cada uno puede leer a los otros. Se dibujan en orden y al final Image. Leerse a sí mismo, o a uno que va después, da el cuadro anterior.</li>
+    <li>Guardan cuatro números por píxel, sin el límite de 0 a 1 y con negativos. El cuarto, <i>alfa</i>, es un buen lugar para anotar algo.</li>
+    <li>Empiezan en cero, y vuelven a cero cuando cambia el tamaño.</li>
+    <li><i>filtro</i>: <b>Lineal</b> para imágenes; <b>Más cercano</b> cuando cada píxel es un dato; <b>Mipmap</b> para achicarlos sin que titilen.</li>
+    <li>Cada pasada lee hasta cuatro cosas distintas, entre buffers, imágenes y teclado.</li>
+    <li><b>Quitar Buffer A</b> se lleva sus nodos. Si fue sin querer, deshacé.</li>
+  </ul></div>
+  <div class="try"><h3>Probá cambiar</h3><ul>
+    <li>0.985 por 0.9 o por 0.999: cuánto dura el recuerdo.</li>
+    <li>El lugar del punto por el <i>Mouse</i>, y el punto multiplicado por <i>apretado</i>: ya tenés un pincel.</li>
+  </ul></div>
+</section>
+
+<section class="recipe" id="codigo">
+  <h2>8. Rayos: el nodo de código</h2>
+  <p class="lead">Cuando algo sale más corto escrito que con diez cajas, un nodo Código lleva GLSL y se conecta como los demás.</p>
+  <figure class="live screen" data-live="recetas:rayos"><canvas width="960" height="540" role="img" aria-label="Rayos naranjas que giran desde el centro."></canvas><button type="button">Animar</button></figure>
+  <video class="clip" data-clip="codigo" width="1200" height="720" aria-label="Se abre el código de un nodo, se le agrega una entrada y aparece en el nodo; un error se marca en su línea y se arregla."></video>
+  <ol class="steps">
+    <li><b>Agregá un Código</b> y abrilo con <b>Editar</b> o con doble clic. Viene con uno chico para cambiar.</li>
+    <li><b>Reemplazalo por este:</b>
+<pre class="code"><code><!-- codigo rayos -->// Rayos que giran: cuántos, y de qué color.
+vec3 rayos(vec2 uv, float cantidad, vec3 color) {
+    vec2 p = uv - 0.5;
+    float angulo = atan(p.y, p.x);
+    float luz = 0.5 + 0.5 * sin(angulo * cantidad + iTime * 2.0);
+    return color * luz * exp(-length(p) * 2.5);
+}<!-- /codigo rayos --></code></pre><button type="button" class="copy">Copiar</button></li>
+    <li><b>Tocá Listo.</b> El nodo ahora tiene tres entradas y una salida. Las nuevas empiezan en 0, así que se ve negro: poné <i>cantidad</i> en <b>12</b> y elegí el <i>color</i>, <code>#ff8a63</code>. Conectalo a la Salida.</li>
+  </ol>
+  <figure class="graph"><a href="img/tutorial/rayos.webp"><img src="img/tutorial/rayos.webp" width="560" height="246" loading="lazy" alt="El nodo Rayos con sus entradas uv, cantidad y color, conectado a la Salida."></a></figure>
+  <details class="wires"><summary>Nodos y cables, uno por uno</summary><!-- receta rayos --><ul class="wiring"><li class="code"><b class="name">Rayos</b> cantidad <b>12</b> · color <b><i class="swatch" style="background:#ff8a63"></i>#ff8a63</b></li><li class="output"><b class="name">Salida</b> color ← Rayos</li></ul><!-- /receta rayos --></details>
+  <h3>Las reglas</h3>
+  <ul class="facts">
+    <li><b>La última función es el nodo.</b> Lo que pide son las entradas y lo que devuelve, la salida. Arriba podés escribir otras que la ayuden, constantes y estructuras.</li>
+    <li><b>Por un cable van</b> <code>float</code>, <code>int</code>, <code>bool</code>, <code>vec2</code>, <code>ivec2</code>, <code>vec3</code> y <code>vec4</code>.</li>
+    <li><b>Algunos nombres hacen algo:</b> una entrada <code>uv</code> sin cable es el lugar del píxel, y <code>fragCoord</code>, lo mismo contado en píxeles. Un <code>vec3</code> que empieza con <code>color</code> se elige como color. Un guion bajo se ve como espacio.</li>
+    <li><b>Varias salidas:</b> un parámetro <code>out</code> suma una, y un <code>inout</code> es entrada y salida.</li>
+    <li><b>Siempre están</b> <code>iTime</code>, <code>iResolution</code>, <code>iFrame</code>, <code>iMouse</code> y los demás de Shadertoy.</li>
+    <li><b>Si cambiás el nombre de una entrada,</b> conserva su cable y su valor.</li>
+    <li>El campo <b>Nombre</b> le pone título al nodo. En el código, <kbd>Tab</kbd> y <kbd>Mayús</kbd> + <kbd>Tab</kbd> mueven los renglones elegidos, y <kbd>Esc</kbd> cierra.</li>
+  </ul>
+  <h3>Leer un buffer, una imagen o el teclado</h3>
+  <p>Un parámetro <code>sampler2D</code> recibe la imagen entera, para leerla donde quieras. Conectale el pin <i>imagen entera</i>, cuadrado y violeta, de un Buffer, una Textura o un Teclado. El atajo: arrastrá desde ese pin, soltá en el vacío y elegí Código. El nodo nace ya leyéndolo.</p>
+  <h3>Traer código de Shadertoy</h3>
+  <p>Pegá un <code>mainImage</code> tal cual en un nodo. Los <code>iChannel0</code> a <code>iChannel3</code> que use aparecen como entradas, y cada Buffer de allá va en un buffer de acá. Lo de la solapa Common va en Código común. Es de quien lo escribió: respetá su licencia y nombrá al autor.</p>
+  <h3>Código común</h3>
+  <p>Cuando hay algún nodo de código, arriba aparece la solapa <b>Código común</b>. Lo que escribas ahí lo puede usar el código de todas las pasadas. La próxima receta lo usa.</p>
+</section>
+
+<section class="recipe" id="vida">
+  <h2>9. El juego de la vida</h2>
+  <p class="lead">Todo junto: un buffer que se acuerda, código que cuenta vecinas y nodos que le ponen color.</p>
+  <figure class="live screen" data-live="recetas:vida"><canvas width="960" height="540" role="img" aria-label="Celdas amarillas que nacen y mueren sobre un fondo violeta, y dejan un rastro que se apaga."></canvas><button type="button">Animar</button></figure>
+  <p>Cada celda mira a sus ocho vecinas. Si está viva y tiene dos o tres, sigue; si está vacía y tiene justo tres, nace. Nada más, y de ahí salen formas que caminan.</p>
+  <ol class="steps">
+    <li><b>Tocá + Buffer.</b> En el Buffer A agregá un <b>Buffer</b>, con <i>filtro</i> en <b>Más cercano</b>: acá cada píxel es un dato.</li>
+    <li><b>Arrastrá su pin <i>imagen entera</i> al vacío</b> y elegí <b>Código</b>. Abrilo y poné este:
+<pre class="code"><code><!-- codigo vida -->// Cada celda mide 8 píxeles y mira a sus ocho vecinas.
+vec4 vida(vec2 fragCoord, sampler2D antes) {
+    ivec2 celda = ivec2(fragCoord) / 8;
+    vec4 yo = texelFetch(antes, celda * 8 + 4, 0);
+    if (yo.w == 0.0) return vec4(step(0.7, azar(vec2(celda))), 0, 0, 1);
+    if (iFrame % 6 != 0) return yo;
+
+    float vecinas = -yo.x;
+    for (int y = -1; y &lt;= 1; y++)
+        for (int x = -1; x &lt;= 1; x++)
+            vecinas += texelFetch(antes, (celda + ivec2(x, y)) * 8 + 4, 0).x;
+
+    bool vive = vecinas == 3.0 || (yo.x == 1.0 &amp;&amp; vecinas == 2.0);
+    if (azar(vec2(celda) + iTime) &gt; 0.9995) vive = true;
+    float rastro = max(yo.x, yo.y * 0.9);
+    return vec4(vive ? 1 : 0, rastro, 0, 1);
+}<!-- /codigo vida --></code></pre><button type="button" class="copy">Copiar</button></li>
+    <li><b>Va a marcar un error:</b> no conoce <code>azar</code>. Escribilo en la solapa <b>Código común</b>:
+<pre class="code"><code><!-- comun vida -->float azar(vec2 p) {
+    return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
+}<!-- /comun vida --></code></pre><button type="button" class="copy">Copiar</button></li>
+    <li><b>Conectá el resultado a la Salida</b> del buffer. En rojo guarda si vive; en verde, el rastro; en alfa, que ya empezó.</li>
+    <li><b>En Image, pintalo.</b> Otro <b>Buffer</b>, también en <b>Más cercano</b>, a un <b>Separar vector</b>. Un <b>Mezclar</b> entre <code>#17113b</code> y <code>#7a3f78</code> con la <i>y</i> pinta el rastro; otro, con eso en <i>a</i>, <code>#ffd27a</code> en <i>b</i> y la <i>x</i>, pinta las vivas.</li>
+  </ol>
+  <figure class="graph"><a href="img/tutorial/vida.webp"><img src="img/tutorial/vida.webp" width="1400" height="396" loading="lazy" alt="El lienzo Image del juego de la vida: Buffer A, Separar vector, dos Mezclar y Salida."></a></figure>
+  <details class="wires"><summary>Nodos y cables, uno por uno</summary><!-- receta vida --><h4>Buffer A</h4><ul class="wiring"><li class="input"><b class="name">Buffer A</b> filtro <b>Más cercano</b></li><li class="code"><b class="name">Vida</b> antes ← Buffer A, <i>imagen entera</i></li><li class="output"><b class="name">Salida</b> color ← Vida</li></ul><h4>Image</h4><ul class="wiring"><li class="input"><b class="name">Buffer A</b> filtro <b>Más cercano</b></li><li class="vector"><b class="name">Separar vector</b> vector ← Buffer A, <i>color</i></li><li class="math"><b class="name">Mezclar 1</b> a <b><i class="swatch" style="background:#17113b"></i>#17113b</b> · b <b><i class="swatch" style="background:#7a3f78"></i>#7a3f78</b> · mezcla ← Separar vector, <i>y</i></li><li class="math"><b class="name">Mezclar 2</b> a ← Mezclar 1 · b <b><i class="swatch" style="background:#ffd27a"></i>#ffd27a</b> · mezcla ← Separar vector, <i>x</i></li><li class="output"><b class="name">Salida</b> color ← Mezclar 2</li></ul><!-- /receta vida --></details>
+  <div class="try"><h3>Probá cambiar</h3><ul>
+    <li>El 8, el tamaño de la celda, en los tres lugares donde aparece.</li>
+    <li>El 6 de <code>iFrame % 6</code>: a mayor número, más lento.</li>
+    <li>Sumá <code>|| (yo.x == 0.0 &amp;&amp; vecinas == 6.0)</code> al final de <i>vive</i>: con seis vecinas también nace. Es HighLife, otra regla famosa.</li>
+  </ul></div>
+</section>
+
+<section class="recipe" id="grupos">
+  <h2>10. Una ronda de luces: grupos y vueltas</h2>
+  <p class="lead">Un grupo junta varios nodos en uno solo, con nombre. Y uno que se repite los hace muchas veces: acá, doce luces con dieciséis nodos.</p>
+  <figure class="live screen" data-live="recetas:grupos"><canvas width="960" height="540" role="img" aria-label="Doce luces de colores que giran en ronda sobre un fondo negro."></canvas><button type="button">Animar</button></figure>
+  <h3>Armar un grupo</h3>
+  <ol class="steps">
+    <li><b>Elegí los nodos</b> con <kbd>Mayús</kbd> + arrastrar, y tocá <b>Agrupar</b> o <kbd>Ctrl</kbd> + <kbd>G</kbd>. Los cables que entraban y salían quedan como entradas y salidas del grupo.</li>
+    <li><b>Doble clic</b> para ver adentro. Arriba queda el camino para volver; con <kbd>Retroceso</kbd>, también.</li>
+    <li><b>El grupo</b>, a la derecha, le cambia el nombre, lo que le entra y lo que da.</li>
+    <li><b>Usalo de nuevo:</b> está en <b>Agregar nodo</b> con su nombre. Si lo cambiás por dentro, cambia en todos lados.</li>
+  </ol>
+  <h3>La ronda</h3>
+  <ol class="steps">
+    <li><b>Agregá un Repetir</b>, conectá su <i>resultado</i> a la Salida y poné <i>veces</i> en <b>12</b>. Abrilo con doble clic.</li>
+    <li><b>En El grupo,</b> ponele <b>Ronda</b> de nombre, y que su salida lleve <b>3 números o un color</b>. Dejá que las vueltas se sumen: así todas las luces quedan en la misma imagen.</li>
+    <li><b>Cada vuelta, un lugar.</b> <i>vuelta</i> dice por cuál va, de 0 a 11. Dividila por <b>12</b>, sumale el tiempo <i>lento</i> y multiplicá por <b>6.2832</b>: es el ángulo. El <b>Coseno</b> da el costado y el <b>Seno</b> la altura, cada uno con <b>Multiplicar y sumar</b>, 0.3 y 0.5. <b>Armar vector</b> los junta.</li>
+    <li><b>La luz.</b> La <b>Distancia</b> a ese lugar, por <b>−18</b>, en un <b>Exponencial</b>. El color sale de un <b>Arcoíris</b> con la vuelta dividida por 12.</li>
+    <li><b>Multiplicá color y luz,</b> y llevalo a <i>resultado</i>.</li>
+  </ol>
+  <figure class="graph"><a href="img/tutorial/grupos.webp"><img src="img/tutorial/grupos.webp" width="2400" height="287" loading="lazy" alt="El grupo Ronda por dentro: de Entradas a Salidas pasan la cuenta del lugar, la luz y el color."></a></figure>
+  <details class="wires"><summary>Nodos y cables, uno por uno</summary><!-- receta grupos --><h4>Image</h4><ul class="wiring"><li class="groups"><b class="name">Ronda</b> veces <b>12</b></li><li class="output"><b class="name">Salida</b> color ← Ronda</li></ul><h4>Adentro de Ronda</h4><ul class="wiring"><li class="output"><b class="name">Entradas</b> lo que le llega al grupo</li><li class="math"><b class="name">Dividir</b> a ← Entradas, <i>vuelta</i> · b <b>12</b></li><li class="input"><b class="name">Tiempo</b> queda como viene</li><li class="math"><b class="name">Sumar</b> a ← Dividir · b ← Tiempo, <i>lento (÷10)</i></li><li class="math"><b class="name">Multiplicar 1</b> a ← Sumar · b <b>6.2832</b></li><li class="math"><b class="name">Coseno</b> valor ← Multiplicar 1</li><li class="math"><b class="name">Seno</b> valor ← Multiplicar 1</li><li class="math"><b class="name">Multiplicar y sumar 1</b> valor ← Coseno · escala <b>0.3</b> · suma <b>0.5</b></li><li class="math"><b class="name">Multiplicar y sumar 2</b> valor ← Seno · escala <b>0.3</b> · suma <b>0.5</b></li><li class="vector"><b class="name">Armar vector</b> x ← Multiplicar y sumar 1 · y ← Multiplicar y sumar 2</li><li class="vector"><b class="name">Distancia</b> b ← Armar vector</li><li class="math"><b class="name">Multiplicar 2</b> a ← Distancia · b <b>−18</b></li><li class="color"><b class="name">Arcoíris</b> fase ← Dividir</li><li class="math"><b class="name">Exponencial</b> valor ← Multiplicar 2</li><li class="math"><b class="name">Multiplicar 3</b> a ← Arcoíris, <i>color</i> · b ← Exponencial</li><li class="output"><b class="name">Salidas</b> resultado ← Multiplicar 3</li></ul><!-- /receta grupos --></details>
+  <div class="idea"><h3>Qué se hace con cada vuelta</h3>
+  <p>Cada salida lo elige: <b>sumarlas</b> para luces y nubes, <b>multiplicarlas</b>, <b>la menor</b> para juntar formas, <b>la mayor</b>, <b>la última</b>, o <b>pasarla a la que sigue</b>. Esa última vuelve por la entrada del mismo nombre, y así cada vuelta sigue desde donde quedó la anterior. <i>cortar</i> termina antes.</p></div>
+  <div class="try"><h3>Probá cambiar</h3><ul>
+    <li><i>veces</i> en 5, para ver una parte de la ronda.</li>
+    <li>El 0.3 de un solo Multiplicar y sumar: la ronda se vuelve un óvalo.</li>
+    <li>Sumá una entrada <i>brillo</i> en <b>El grupo</b> y conectala en lugar del −18. Afuera aparece en el nodo.</li>
+  </ul></div>
+</section>
+
+<section id="fichas">
+  <h2>Decidir, y llevar varios valores juntos</h2>
+  <ul class="facts">
+    <li><b>Si</b> da una cosa u otra según una condición, que casi siempre sale de <b>Comparar</b>. Para juntar condiciones están <b>Y</b>, <b>O</b> y <b>No</b>. Solo calcula el lado que toca.</li>
+    <li><b>Elegir por número</b> da el valor de ese lugar: 0, el primero; 1, el segundo.</li>
+    <li><b>Una estructura</b> lleva varios valores con nombre por un solo cable, como el estado de un juego: lugar, puntos, vidas. <b>Estructura nueva</b> la arma, <b>Leer estructura</b> saca los que hagan falta y <b>Cambiar estructura</b> cambia algunos y deja los demás. Sus campos se ponen en <b>Estructuras</b>, arriba del lienzo.</li>
+    <li><b>Una lista</b> es una fila de números. Se leen y se cambian por su lugar, desde 0.</li>
+  </ul>
+  <p>En <a href="nodos.html#g-flow">la referencia</a> cada uno tiene su ejemplo. Los juegos que vienen con la app usan todos.</p>
+</section>
+
+<section id="fondo">
+  <h2>Guardar y ponerlo de fondo</h2>
+  <video class="clip" data-clip="guardar" width="1200" height="720" aria-label="Se escriben el nombre y el autor, se toca Guardar y usar de fondo y el shader queda en el escritorio."></video>
+  <ol class="steps">
+    <li><b>Ponele nombre y autor,</b> a la derecha. El autor hace falta: el fondo siempre lo muestra. La app se acuerda para la próxima.</li>
+    <li><b>Elegí pantallas, FPS y resolución</b> en <i>En tu escritorio</i>.</li>
+    <li><b>Guardar y usar de fondo.</b> Con <b>Guardar</b>, o <kbd>Ctrl</kbd> + <kbd>S</kbd> en el lienzo, queda en <i>Mis shaders</i> para después.</li>
+  </ol>
+  <p>En <i>Mis shaders</i>, elegilo y <b>Editar</b> lo abre como lo dejaste. Si cambiás algo, volvé a tocar <b>Guardar y usar de fondo</b> para que el escritorio lo tome.</p>
+  <p>Si tenés Steam, al lado está <b>Usar en Steam</b>: lo deja como protector de pantalla del modo juego, donde lo elegís en <i>Configuración, Personalización, Protector de pantalla</i>. No hace falta guardarlo antes. Cuando lo cambies, el botón dice <b>Actualizar en Steam</b>.</p>
+</section>
+
+<section id="exportar">
+  <h2>Llevarte el código</h2>
+  <p><b>Exportar</b>, arriba del lienzo, muestra el shader que hacen tus nodos escrito como código GLSL. Es un shader común de Shadertoy, así que sirve ahí o donde entiendan ese formato.</p>
+  <figure class="graph"><a href="img/tutorial/exportar.webp"><img src="img/tutorial/exportar.webp" width="1176" height="654" loading="lazy" alt="El panel de Exportar sobre el lienzo: el código de la pasada con sus comentarios, y los botones para copiarlo o guardar los archivos."></a></figure>
+  <ol class="steps">
+    <li><b>Copiá cada pestaña.</b> Las de arriba del lienzo se llaman como las de Shadertoy: <i>Image</i>, <i>Buffer A</i>. El <i>Código común</i> va en <i>Common</i>, salvo que use el tiempo, la resolución o un canal: ahí ya viene adentro de cada una, porque Shadertoy no se los da a esa pestaña.</li>
+    <li><b>Elegí los canales.</b> El código empieza con comentarios como <code>// iChannel0: Buffer A (filter: linear, wrap: clamp, vflip: on)</code>. Es lo que hay que poner en cada canal de esa pestaña.</li>
+    <li><b>O guardá todo junto.</b> <b>Guardar los archivos</b> deja un <code>.glsl</code> por pestaña, y las imágenes, en una carpeta nueva de tus descargas.</li>
+  </ol>
+  <ul class="facts">
+    <li><b>Las imágenes no entran en el código.</b> Shadertoy tampoco recibe las tuyas: ahí tenés que elegir una de las suyas.</li>
+    <li><b>Los nodos y las notas tampoco.</b> El código no se vuelve a abrir como grafo, así que guardá el shader en la app para seguir editándolo.</li>
+  </ul>
+</section>
+
+<section id="copia">
+  <h2>Abrir los ejemplos</h2>
+  <p>Los fondos que vienen con la app están hechos con este editor, también los juegos. En <i>Mis shaders</i>, <b>Ejemplos</b>, elegí uno y tocá <b>Editar una copia</b> en el panel: el original queda como vino y vos cambiás lo que quieras.</p>
+  <video class="clip" data-clip="copia" width="1200" height="720" aria-label="En los ejemplos se abre una copia de Dunas en el editor y se le cambia un color."></video>
+  <ul class="facts">
+    <li><b>Para mirar primero:</b> Puntos, Aurora y Encaje ñandutí son los más cortos.</li>
+    <li><b>Para ver buffers y grupos:</b> Coral y Tinta viva.</li>
+    <li><b>Para ver hasta dónde llega:</b> Tembleque. La partida entera está en un grupo del Buffer A, con otros adentro.</li>
+    <li>Podés copiar nodos de un ejemplo con <kbd>Ctrl</kbd> + <kbd>C</kbd>, abrir tu shader y pegarlos ahí.</li>
+  </ul>
+</section>
+
+<section id="errores">
+  <h2>Si aparece un error</h2>
+  <p>El nodo que falla queda marcado en rojo con el motivo, y abajo del lienzo aparece una línea que, al tocarla, te lleva ahí. Si es de código, abre el renglón. Mientras lo arreglás, la vista previa sigue con lo último que anduvo. En amarillo van los avisos: el shader se dibuja igual.</p>
+  <figure class="graph"><a href="img/tutorial/error.webp"><img src="img/tutorial/error.webp" width="772" height="570" loading="lazy" alt="Un nodo de código abierto con la línea del error marcada en rojo y el mensaje debajo."></a></figure>
+  <dl class="faq">
+    <div><dt>Ese cable haría que un nodo dependa de sí mismo</dt><dd>Los cables no pueden dar la vuelta. Para usar un resultado del cuadro anterior está el <a href="#estela">buffer</a>.</dd></div>
+    <div><dt>Cada pasada lee hasta 4 cosas distintas</dt><dd>Un mismo buffer leído con ajustes distintos cuenta dos veces: ponele los mismos. Si no alcanza, pasá una parte a otro buffer.</dd></div>
+    <div><dt>Este shader no tiene Buffer B</dt><dd>Un nodo lee un buffer que no existe. Agregalo con <b>+ Buffer</b> o elegí otro en el nodo.</dd></div>
+    <div><dt>El ruido Simplex no se puede repetir sin cortes</dt><dd>Usá Perlin o Valor, o dejá la <i>repetición</i> en 0.</dd></div>
+    <div><dt>El orden se escribe con x, y, z y w</dt><dd>En Reordenar van de una a cuatro de esas letras: <code>yx</code>, <code>zxy</code>, <code>xxx</code>.</dd></div>
+    <div><dt>Elegí una imagen: mientras tanto se ve negra</dt><dd>Es un aviso. A la Textura le falta la imagen.</dd></div>
+    <div><dt>Falta la función del nodo · Falta cerrar una llave</dt><dd>En el código no hay una función completa. Los cables esperan a que lo arregles.</dd></div>
+    <div><dt>Un mensaje en inglés, con una línea</dt><dd>Lo dice el compilador de la placa. Lo más común: falta un <code>;</code> en el renglón de arriba, o un entero donde va un decimal (<code>1</code> en lugar de <code>1.0</code>).</dd></div>
+    <div><dt>Se ve todo negro, sin error</dt><dd>Mirá que algo llegue a la Salida. Después conectá ahí los nodos de a uno, de atrás para adelante, hasta encontrar el que da negro.</dd></div>
+  </dl>
+</section>
+
+<section id="notas">
+  <h2>Notas en el lienzo</h2>
+  <p>Cuando un grafo crece, dejá escrito qué hace cada parte. <b>Nota</b>, o la tecla <kbd>N</kbd>, pone una y ya podés escribir. No cambia el shader ni lo hace más pesado.</p>
+  <figure class="graph"><a href="img/tutorial/notas.webp"><img src="img/tutorial/notas.webp" width="1164" height="343" loading="lazy" alt="Un grafo con notas de colores detrás de los nodos, que dicen qué hace cada parte."></a></figure>
+  <ul class="facts">
+    <li><b>Doble clic</b> para cambiar el texto. Crece sola con lo que escribís, y <kbd>Esc</kbd> termina.</li>
+    <li><b>La esquina de abajo</b> la agranda. Va detrás de los nodos, así que una grande sirve de fondo para varios.</li>
+    <li><b>Elegida, muestra cinco colores.</b> Se mueve, se copia y se borra como un nodo.</li>
+    <li><b>Ordenar</b> la deja arriba del nodo que tenía más cerca.</li>
+  </ul>
+</section>
+
+<section id="atajos">
+  <h2>Gestos y atajos</h2>
+  <video class="clip" data-clip="manos" width="1200" height="720" aria-label="Se eligen dos nodos con un recuadro, se duplican, se borran, se deshace y se rehace. Después se desordenan los nodos y Ordenar los acomoda."></video>
+  <div class="keys">
+    <div><h3>Nodos</h3><dl>
+      <div><dt>Clic derecho, <kbd>Espacio</kbd> o Agregar nodo</dt><dd>Buscar y agregar. Con las flechas y Enter elegís.</dd></div>
+      <div><dt><kbd>Mayús</kbd> + arrastrar el fondo</dt><dd>Elegir varios. Con <kbd>Ctrl</kbd> también, los saca.</dd></div>
+      <div><dt><kbd>Mayús</kbd> + clic · <kbd>Ctrl</kbd> + clic</dt><dd>Sumar uno · sacarlo de los elegidos.</dd></div>
+      <div><dt><kbd>Ctrl</kbd> + <kbd>C</kbd> <kbd>X</kbd> <kbd>V</kbd> <kbd>D</kbd></dt><dd>Copiar, cortar, pegar y duplicar. Sirve entre pasadas y entre shaders.</dd></div>
+      <div><dt><kbd>Supr</kbd></dt><dd>Borrar los elegidos.</dd></div>
+      <div><dt><kbd>N</kbd></dt><dd>Dejar una nota.</dd></div>
+      <div><dt><kbd>Ctrl</kbd> + <kbd>G</kbd> · con <kbd>Mayús</kbd></dt><dd>Agrupar · desagrupar.</dd></div>
+      <div><dt>Doble clic en un nodo</dt><dd>Abrir su grupo, su código o su estructura. En los demás, ponerle nombre.</dd></div>
+      <div><dt><kbd>F2</kbd></dt><dd>Ponerle nombre.</dd></div>
+    </dl></div>
+    <div><h3>Cables</h3><dl>
+      <div><dt>Arrastrar de un pin a otro</dt><dd>Conectar, para cualquiera de los dos lados.</dd></div>
+      <div><dt>Soltar en el vacío</dt><dd>Elegir qué nodo va ahí, ya conectado.</dd></div>
+      <div><dt>Arrastrar desde una entrada conectada</dt><dd>Sacar el cable o mudarlo.</dd></div>
+    </dl></div>
+    <div><h3>Números</h3><dl>
+      <div><dt>Arrastrar para los costados</dt><dd>Cambiarlo. Con <kbd>Mayús</kbd>, diez veces más fino.</dd></div>
+      <div><dt>Clic</dt><dd>Escribirlo, con punto o con coma. Enter lo deja y <kbd>Esc</kbd> lo cancela.</dd></div>
+      <div><dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>De a 0.1. Con <kbd>Mayús</kbd>, de a 0.01.</dd></div>
+    </dl></div>
+    <div><h3>Lienzo</h3><dl>
+      <div><dt>Arrastrar el fondo · rueda</dt><dd>Moverse · acercar y alejar.</dd></div>
+      <div><dt><kbd>F</kbd></dt><dd>Ver los elegidos, o todo si no hay ninguno.</dd></div>
+      <div><dt><kbd>Ctrl</kbd> + <kbd>A</kbd> · <kbd>Esc</kbd></dt><dd>Elegir todos · soltar todos.</dd></div>
+      <div><dt><kbd>Ctrl</kbd> + <kbd>Z</kbd> · <kbd>Ctrl</kbd> + <kbd>Mayús</kbd> + <kbd>Z</kbd></dt><dd>Deshacer · rehacer.</dd></div>
+      <div><dt><kbd>Ctrl</kbd> + <kbd>S</kbd></dt><dd>Guardar.</dd></div>
+      <div><dt><kbd>Retroceso</kbd>, sin nada elegido</dt><dd>Salir de un grupo.</dd></div>
+      <div><dt>Ordenar</dt><dd>Acomodar los nodos en columnas.</dd></div>
+    </dl></div>
+  </div>
+</section>
+
+<section id="rendimiento">
+  <h2>Que ande liviano</h2>
+  <p>Todo lo que armes corre una vez por píxel, en cada cuadro. Un fondo está prendido todo el día, así que conviene cuidarlo:</p>
+  <ul class="facts">
+    <li><b>El ruido es lo más caro.</b> Bajá las <i>octavas</i>: entre 4 y 6 casi nunca se nota. La salida <i>color</i> calcula tres ruidos en lugar de uno.</li>
+    <li><b>Conectá la <i>fase</i> solo si se anima.</b> Con un cable ahí, el ruido hace una cuenta más grande.</li>
+    <li><b>Un nodo que no llega a la Salida no cuesta nada.</b> Podés dejar pruebas sueltas al costado.</li>
+    <li><b>Un Si solo calcula el lado que toca.</b> Agrupá lo de cada lado por separado: un grupo que además da algo para afuera se calcula siempre.</li>
+    <li><b>Agrupar no cuesta,</b> y usar un grupo dos veces es hacerlo dos veces. En uno que se repite, lo que no depende de la vuelta se calcula una sola vez.</li>
+    <li><b>Cada buffer es una pasada más,</b> del tamaño de la pantalla.</li>
+    <li><b>Al ponerlo de fondo, bajá la resolución.</b> Al 50 % se dibuja la cuarta parte de los píxeles, y en humo, nubes o agua casi no se ve.</li>
+  </ul>
+</section>
+
+<section id="limites">
+  <h2>Lo que todavía no hace</h2>
+  <ul class="facts">
+    <li>Un fondo no tiene sonido. Y en la pantalla de bloqueo no llegan el mouse ni el teclado.</li>
+    <li>No se puede pasar un grafo ni un grupo a otra persona como archivo. El código, sí.</li>
+    <li>Las imágenes son PNG o JPEG, y no videos.</li>
+  </ul>
+  <p>Si te falta algo o encontraste un error, en la app está <b>Reportar un problema</b>, o contalo en <a href="https://github.com/lobinuxsoft/nanduti/issues">GitHub</a>.</p>
+  <p class="cta"><a class="button main" href="nodos.html">Todos los nodos</a><a class="button" href="index.html#instalar">Instalar Ñandutí</a></p>
+</section>
+
+</main>
+</div>
+
+<footer class="band floor">
+  <p>Ñandutí está inspirado en Shadertoy. No es oficial ni está afiliado a Shadertoy, que es de Beautypi (Iñigo Quilez y Pol Jeremias).</p>
+  <p>Desarrollado por <a href="https://github.com/lobinuxsoft">lobinuxsoft</a>. © 2026 Matias Galarza. Todos los derechos reservados: <a href="licencia.txt">no se puede copiar ni usar para entrenar IA</a>. <span lang="en">All rights reserved: <a href="license.txt">not to be copied or used to train AI</a>.</span> Las recetas de esta página son del proyecto: usalas como quieras.</p>
+  <p>Si Ñandutí te sirve y querés apoyar el proyecto, podés <a href="https://github.com/sponsors/lobinuxsoft">donar en GitHub Sponsors</a>.</p>
+</footer>
+
+<script type="module" src="live.js"></script>
+<script type="module" src="guide.js"></script>
+</body>
+</html>

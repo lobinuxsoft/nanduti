@@ -1,0 +1,153 @@
+Ñandutí License 1.0
+
+Copyright (c) 2026 Matias Galarza (lobinuxsoft). All rights reserved, except
+for what this license allows.
+
+Everyone may see this code, but it is not open source: seeing it does not give
+permission to copy it, change it, share it or sell it. Using the app is free.
+
+This license is also written in Spanish, in the file LICENCIA. Both say the
+same. If they ever differ, the Spanish one counts.
+
+"The author" is Matias Galarza. "Ñandutí" is everything in this repository and
+in the packages made from it: the source code, the app, the Plasma plugin, the
+Vulkan engine, the node library, the examples and games, the pictures, the
+website, the documentation and the name and logo. "You" is whoever uses
+Ñandutí, or the person or company they do it for.
+
+
+1. What you may do, free of charge
+
+a) Use the app. Download it from the places where the author publishes it,
+   install it on as many of your devices as you like, at home or at work, use it
+   for any purpose and keep backup copies.
+
+b) Show it. Record, stream or publish screenshots and videos where the app or its
+   wallpapers appear, also if you earn money with them.
+
+c) Read the source code, and quote short pieces of it to comment on it, teach or
+   report a problem, saying where they come from.
+
+d) Help. Copy, build and change the code on your own devices only to check it, to
+   find a fault, or to prepare a change that you then propose to the author.
+
+e) Point to it. An operating system, an installer or a store may download the app
+   for the person who will use it, straight from where the author publishes it and
+   without changing it. It may not host or carry a copy of its own.
+
+On GitHub you may also view and fork this repository inside GitHub, because
+GitHub's Terms of Service give that to its users. A fork gives no right beyond
+those terms and this license.
+
+
+2. What you make is yours
+
+The shaders and wallpapers you make with Ñandutí are yours, not the author's.
+
+The app puts pieces of Ñandutí in them, such as the functions of the nodes and the
+code around a shader. You may use, change, publish and sell those pieces as part
+of your shaders, forever, for any purpose, without asking, paying or giving
+credit. Sections 3 and 4 do not apply to them there. This does not allow taking the
+node library out to use it as a library or in another shader editor.
+
+The examples and games that come with the app are the author's. You may open them,
+change them and use them as your own wallpaper. To publish or sell one, or
+something that is still recognizably one, you need permission. The recipes of the
+tutorial are there to learn from: use them in your shaders as you like.
+
+The shaders you bring from Shadertoy or elsewhere belong to their authors, with
+the license each one chose.
+
+
+3. What needs the author's written permission
+
+Everything not allowed above, and in particular:
+
+a) Copying, publishing, hosting or distributing Ñandutí or any part of it,
+   changed or not.
+
+b) Selling it, renting it, sublicensing it, charging for access to it, or including
+   it in another product or service.
+
+c) Using its code, its node library, its examples or its pictures in another
+   program, or making and distributing versions derived from it.
+
+d) Removing or changing the notices about the author, the copyright or this
+   license.
+
+e) Using the name Ñandutí, its logo or the author's name to present something else
+   as if it were Ñandutí or approved by the author.
+
+
+4. No use for artificial intelligence
+
+You may not use Ñandutí, whole or in part, or let anyone use it, to:
+
+a) train, fine-tune, distill, test or evaluate artificial intelligence or machine
+   learning models;
+
+b) build or enlarge datasets, indexes or knowledge bases for those models or for
+   systems that use them;
+
+c) have one of those systems copy, translate, rewrite or imitate its code, its
+   examples or its pictures.
+
+The author expressly reserves all rights over text and data mining of Ñandutí,
+including the reservation of Article 4(3) of Directive (EU) 2019/790 and any
+similar one in other laws.
+
+This section does not forbid asking an assistant how to use the app or what an
+error message means, nor ordinary indexing by a search engine that only leads
+people to the original page.
+
+
+5. The author is not limited
+
+This license limits everyone else, not the author. The author may use Ñandutí in
+any way, including with artificial intelligence tools and models of any kind,
+publish it or sell it under other terms, and give anyone different permissions.
+Whoever works on Ñandutí because the author asks them to, and the tools and
+services the author uses for it, may do what that work needs and nothing else.
+
+
+6. Changes you propose
+
+A change you propose to the author (a pull request, a patch, a text, a picture)
+is still yours, and you say that you have the right to give it. You also give the
+author a permanent, worldwide and free permission to use it, change it, publish it,
+sell it and license it to others in any way, as part of Ñandutí or not.
+
+
+7. If you break this license
+
+Your permissions under sections 1 and 2 end at once, except for what you had
+already made with the app, which is still yours. A copy or a use outside this
+license infringes the author's copyright. The author may ask any site or service
+to take it down and may claim whatever the law allows.
+
+
+8. What this license does not change
+
+a) The rights that the law gives you and that a license cannot take away, such as
+   quotation, fair use or those of a consumer.
+
+b) Other people's parts. The typefaces, libraries and other components listed in
+   ATTRIBUTION.md and THIRD-PARTY.md keep their own licenses. Where one of them gives
+   you the right to replace that component, or to study the app in order to do it, you
+   have that right.
+
+c) The versions already published. Everything published up to version 0.9.0, and the
+   code as this repository had it before this license, is still under the GNU General
+   Public License version 3 or later. This license applies to what came after.
+
+
+9. No warranty
+
+Ñandutí is provided as it is, without warranty of any kind. As far as the law allows,
+the author is not liable for any damage that comes from using it or from not being
+able to use it.
+
+
+10. Asking for permission
+
+Write to the author through GitHub: https://github.com/lobinuxsoft

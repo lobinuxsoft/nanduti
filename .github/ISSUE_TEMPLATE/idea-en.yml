@@ -1,0 +1,17 @@
+# idea.yml in English. The app opens one or the other, by its own language: keep the file name.
+name: Suggest an idea
+description: Something you would like Ñandutí to do, or to do differently.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+      description: Say what you want to be able to do, and what for.
+    validations:
+      required: true
+  - type: textarea
+    id: hoy
+    attributes:
+      label: How do you manage today?
+      description: Whether you do it some other way now, or it cannot be done.

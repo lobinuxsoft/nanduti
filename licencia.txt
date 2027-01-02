@@ -1,0 +1,154 @@
+Licencia Ñandutí 1.0
+
+Copyright (c) 2026 Matias Galarza (lobinuxsoft). Todos los derechos reservados,
+salvo lo que esta licencia permite.
+
+Cualquiera puede ver este código, pero no es código abierto: verlo no da permiso
+para copiarlo, cambiarlo, compartirlo ni venderlo. Usar la app es gratis.
+
+Esta licencia también está escrita en inglés, en el archivo LICENSE. Las dos dicen
+lo mismo. Si alguna vez difieren, vale esta, la que está en español.
+
+"El autor" es Matias Galarza. "Ñandutí" es todo lo que hay en este repositorio y en
+los paquetes hechos a partir de él: el código fuente, la app, el plugin de Plasma,
+el motor Vulkan, la biblioteca de nodos, los ejemplos y juegos, las imágenes, la
+página web, la documentación, y el nombre y el logo. "Usted" es quien usa Ñandutí,
+o la persona o empresa para la que lo hace.
+
+
+1. Lo que puede hacer, gratis
+
+a) Usar la app. Bajarla de donde el autor la publica, instalarla en todos los
+   dispositivos propios que quiera, en su casa o en el trabajo, usarla para cualquier
+   fin y guardar copias de respaldo.
+
+b) Mostrarla. Grabar, transmitir o publicar capturas y videos donde se vean la app o
+   sus fondos, también si gana dinero con ellos.
+
+c) Leer el código fuente, y citar partes cortas para comentarlo, enseñar o reportar
+   un problema, diciendo de dónde salen.
+
+d) Ayudar. Copiar, compilar y cambiar el código en sus propios dispositivos solo para
+   revisarlo, encontrar una falla o preparar un cambio que después le proponga al
+   autor.
+
+e) Apuntar a ella. Un sistema operativo, un instalador o una tienda puede bajar la app
+   para la persona que la va a usar, directo de donde el autor la publica y sin
+   cambiarla. No puede alojar ni incluir una copia propia.
+
+En GitHub también puede ver este repositorio y hacer un fork dentro de GitHub, porque
+los Términos de Servicio de GitHub se lo dan a sus usuarios. Un fork no da ningún
+derecho más allá de esos términos y de esta licencia.
+
+
+2. Lo que usted hace es suyo
+
+Los shaders y fondos que hace con Ñandutí son suyos, no del autor.
+
+La app pone en ellos partes de Ñandutí, como las funciones de los nodos y el código
+que va alrededor de un shader. Puede usar, cambiar, publicar y vender esas partes
+dentro de sus shaders, para siempre, para cualquier fin, sin pedir permiso, pagar ni
+nombrar a nadie. Ahí no se les aplican las secciones 3 y 4. Esto no permite sacar la
+biblioteca de nodos para usarla como biblioteca o en otro editor de shaders.
+
+Los ejemplos y juegos que vienen con la app son del autor. Puede abrirlos, cambiarlos
+y usarlos como fondo propio. Para publicar o vender uno, o algo en lo que todavía se
+lo reconozca, necesita permiso. Las recetas del tutorial están para aprender: úselas en
+sus shaders como quiera.
+
+Los shaders que trae de Shadertoy o de otro lado son de sus autores, con la licencia
+que eligió cada uno.
+
+
+3. Lo que necesita permiso escrito del autor
+
+Todo lo que no está permitido arriba, y en particular:
+
+a) Copiar, publicar, alojar o distribuir Ñandutí o cualquier parte, con cambios o
+   sin ellos.
+
+b) Venderla, alquilarla, sublicenciarla, cobrar por el acceso, o incluirla en otro
+   producto o servicio.
+
+c) Usar su código, su biblioteca de nodos, sus ejemplos o sus imágenes en otro
+   programa, o hacer y distribuir versiones derivadas.
+
+d) Sacar o cambiar los avisos sobre el autor, el copyright o esta licencia.
+
+e) Usar el nombre Ñandutí, su logo o el nombre del autor para presentar otra cosa como
+   si fuera Ñandutí o estuviera aprobada por el autor.
+
+
+4. Nada de uso para inteligencia artificial
+
+No puede usar Ñandutí, entera ni en parte, ni dejar que otro la use, para:
+
+a) entrenar, ajustar, destilar, probar o evaluar modelos de inteligencia artificial o
+   de aprendizaje automático;
+
+b) armar o ampliar conjuntos de datos, índices o bases de conocimiento para esos
+   modelos o para sistemas que los usen;
+
+c) hacer que uno de esos sistemas copie, traduzca, reescriba o imite su código, sus
+   ejemplos o sus imágenes.
+
+El autor se reserva expresamente todos los derechos sobre la minería de textos y datos
+de Ñandutí, incluida la reserva del artículo 4, apartado 3, de la Directiva (UE)
+2019/790 y cualquier otra parecida en otras leyes.
+
+Esta sección no prohíbe preguntarle a un asistente cómo se usa la app o qué significa
+un mensaje de error, ni la indexación común de un buscador que solo lleva a la página
+original.
+
+
+5. El autor no tiene límites
+
+Esta licencia limita a los demás, no al autor. El autor puede usar Ñandutí de cualquier
+manera, también con herramientas y modelos de inteligencia artificial de cualquier
+tipo, publicarla o venderla con otras condiciones, y darle a quien quiera permisos
+distintos. Quien trabaja en Ñandutí porque el autor se lo pide, y las herramientas y
+servicios que el autor usa para eso, pueden hacer lo que ese trabajo necesita y nada
+más.
+
+
+6. Los cambios que usted propone
+
+Un cambio que le propone al autor (un pull request, un parche, un texto, una imagen)
+sigue siendo suyo, y usted declara que tiene derecho a darlo. También le da al autor un
+permiso permanente, mundial y gratuito para usarlo, cambiarlo, publicarlo, venderlo y
+licenciarlo a otros de cualquier manera, como parte de Ñandutí o no.
+
+
+7. Si no cumple esta licencia
+
+Sus permisos de las secciones 1 y 2 terminan en el acto, salvo lo que ya había hecho con
+la app, que sigue siendo suyo. Una copia o un uso fuera de esta licencia infringe el
+derecho de autor. El autor puede pedirle a cualquier sitio o servicio que lo dé de baja
+y reclamar todo lo que la ley permita.
+
+
+8. Lo que esta licencia no cambia
+
+a) Los derechos que le da la ley y que una licencia no puede quitar, como el de cita o
+   los de los consumidores.
+
+b) Las partes de otros. Las tipografías, bibliotecas y demás componentes que figuran en
+   ATTRIBUTION.md y THIRD-PARTY.md conservan su propia licencia. Si alguna le da derecho
+   a cambiar ese componente por otro, o a estudiar la app para hacerlo, tiene ese
+   derecho.
+
+c) Las versiones ya publicadas. Todo lo publicado hasta la versión 0.9.0, y el código tal
+   como estaba en este repositorio antes de esta licencia, sigue bajo la Licencia Pública
+   General de GNU (GPL) versión 3 o posterior. Esta licencia vale para lo que vino
+   después.
+
+
+9. Sin garantía
+
+Ñandutí se entrega como está, sin garantía de ningún tipo. Hasta donde la ley lo permite,
+el autor no responde por ningún daño que venga de usarla o de no poder usarla.
+
+
+10. Para pedir permiso
+
+Escríbale al autor por GitHub: https://github.com/lobinuxsoft
