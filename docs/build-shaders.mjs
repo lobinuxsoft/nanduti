@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: LicenseRef-Nanduti-1.0
 //
-// Joins the passes in shaders/src/<name>/ into shaders/<name>.json, the same shape as
+// Joins the passes in docs/shaders/src/<name>/ into docs/shaders/<name>.json, the same shape as
 // Shadertoy's Export file: the app imports it and the page's own player reads it.
-// Run it after editing a shader: node build-shaders.mjs
+// Run it after editing a shader: node docs/build-shaders.mjs
 
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 

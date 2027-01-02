@@ -9,13 +9,14 @@ y Windows. El código de la app está en otro repositorio, que es privado.
 *This is the website of Ñandutí. The app's code is in another repository, which is private. To report a problem or
 propose an idea, open an [issue](../../issues/new/choose): the forms are in English too.*
 
-© 2026 Matias Galarza. Todos los derechos reservados: ver [licencia.txt](licencia.txt). *All rights reserved: see
-[license.txt](license.txt).* Las tipografías Unbounded y Figtree tienen la suya, la SIL OFL 1.1
-([fonts/OFL.txt](fonts/OFL.txt)). La app tiene su propia licencia, que viene con ella.
+© 2026 Matias Galarza. Todos los derechos reservados: ver [licencia.txt](docs/licencia.txt). *All rights reserved: see
+[license.txt](docs/license.txt).* Las tipografías Unbounded y Figtree tienen la suya, la SIL OFL 1.1
+([fonts/OFL.txt](docs/fonts/OFL.txt)). La app tiene su propia licencia, que viene con ella.
 
 ## Cómo se publica
 
-GitHub Pages publica `main` tal cual: un cambio se ve a los pocos minutos de llegar ahí. No hay paso de compilación.
+GitHub Pages publica la carpeta `docs/` de `main` tal cual: un cambio se ve a los pocos minutos de llegar ahí. No hay paso de
+compilación. Los archivos de esta tabla están en `docs/`, salvo los formularios.
 
 | Archivo | Qué es |
 |---|---|
@@ -42,7 +43,7 @@ dependencias instaladas (`npm ci` en su carpeta `app/`).
 1. **Un nodo nuevo, o uno que cambió:** sumale un ejemplo en `node-examples.mjs` y corré
 
    ```bash
-   node build-nodes.mjs ../nanduti-app
+   node docs/build-nodes.mjs ../nanduti-app
    ```
 
    Lee el catálogo del editor y escribe la referencia, la lista «uno por uno» y el código de cada receta, la cantidad de

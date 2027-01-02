@@ -5,8 +5,8 @@
 // recetas/; the examples in index.html; and programs/*.json, the shaders the pages draw, with the
 // app's own generator.
 //
-//   node build-nodes.mjs ../nanduti-app           after changing a node, an example or a recipe
-//   node build-nodes.mjs ../nanduti-app --check   only says whether something is out of date (exit 1)
+//   node docs/build-nodes.mjs ../nanduti-app           after changing a node, an example or a recipe
+//   node docs/build-nodes.mjs ../nanduti-app --check   only says whether something is out of date (exit 1)
 //
 // The path is the folder with the app's code, which is not in this repo: it needs its dependencies
 // installed (npm ci in its app/). Needs Node 22.18 or newer, which reads the app's TypeScript as it
@@ -19,7 +19,7 @@ import { draw, EXAMPLES } from "./node-examples.mjs";
 
 const folder = process.argv.slice(2).find((arg) => !arg.startsWith("--"));
 if (!folder || !existsSync(resolve(folder, "app/src/graph/nodes.ts"))) {
-  console.error("Falta la carpeta del código de la app: node build-nodes.mjs ../nanduti-app");
+  console.error("Falta la carpeta del código de la app: node docs/build-nodes.mjs ../nanduti-app");
   process.exit(1);
 }
 const here = (file) => new URL(file, import.meta.url);
@@ -185,7 +185,7 @@ function write(file, text) {
     // Not made yet.
   }
   stale++;
-  if (check) console.log(`quedó viejo: ${file}`);
+  if (check) console.log(`quedó viejo: docs/${file}`);
   else writeFileSync(here(file), next);
 }
 /** Puts each text between its marks: <!-- name --> … <!-- /name -->. */
@@ -194,7 +194,7 @@ function fill(file, parts) {
   for (const [name, part] of Object.entries(parts)) {
     const [open, close] = [`<!-- ${name} -->`, `<!-- /${name} -->`];
     if (!text.includes(open) || !text.includes(close)) {
-      problems.push(`${file} no tiene dónde poner «${name}»`);
+      problems.push(`docs/${file} no tiene dónde poner «${name}»`);
       continue;
     }
     text = `${text.slice(0, text.indexOf(open) + open.length)}${part}${text.slice(text.indexOf(close))}`;
@@ -214,7 +214,7 @@ if (problems.length) {
   process.exit(1);
 }
 if (check && stale) {
-  console.error(`Corré: node build-nodes.mjs ${folder}`);
+  console.error(`Corré: node docs/build-nodes.mjs ${folder}`);
   process.exit(1);
 }
 console.log(check ? "ok: la web dice lo mismo que el editor" : `listo: ${total} nodos y ${Object.keys(recipes).length} recetas, ${stale} archivos cambiados`);
