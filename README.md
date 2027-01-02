@@ -11,7 +11,7 @@ propose an idea, open an [issue](../../issues/new/choose): the forms are in Engl
 
 © 2026 Matias Galarza. Todos los derechos reservados: ver [licencia.txt](licencia.txt). *All rights reserved: see
 [license.txt](license.txt).* Las tipografías Unbounded y Figtree tienen la suya, la SIL OFL 1.1
-([fonts/OFL.txt](fonts/OFL.txt)).
+([fonts/OFL.txt](fonts/OFL.txt)). La app tiene su propia licencia, que viene con ella.
 
 ## Cómo se publica
 
